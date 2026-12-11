@@ -10,7 +10,8 @@
    senza login nessuno può scrivere, anche conoscendo questa pagina.
    ===================================================================== */
 
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// versione bloccata: un aggiornamento della libreria non arriva nel pannello senza che lo decidiamo noi
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
 /* ---------- 1. Avvio e utility ---------- */
 const cfg = window.SUPABASE_CONFIG || {};

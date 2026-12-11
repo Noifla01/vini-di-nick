@@ -274,9 +274,16 @@ const htmlBadge = v => {
 };
 
 const htmlFoto = (v, lazy = true) => v.immagine_url
-  ? `<img src="${esc(v.immagine_url)}" alt="Bottiglia di ${esc(v.nome)}" width="480" height="640"${lazy ? ' loading="lazy"' : ''}
-       onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'foto-vuota',innerHTML:iconaCalice('calice')}))">`
+  ? `<img class="foto-vino" src="${esc(v.immagine_url)}" alt="Bottiglia di ${esc(v.nome)}" width="480" height="640"${lazy ? ' loading="lazy"' : ''}>`
   : `<span class="foto-vuota">${iconaCalice('calice')}</span>`;
+
+// Foto che non si carica → icona del calice (un solo ascoltatore: niente codice dentro l'HTML)
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img instanceof HTMLImageElement && img.classList.contains('foto-vino')) {
+    img.replaceWith(Object.assign(document.createElement('span'), { className: 'foto-vuota', innerHTML: iconaCalice('calice') }));
+  }
+}, true);
 
 // Chiave del vino nell'indirizzo (#vino=...) e nei data-attribute
 const chiaveVino = v => String(v.slug || v.id);

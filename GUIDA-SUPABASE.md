@@ -97,6 +97,10 @@ per questo nessuno deve potersi registrare da solo.
 1. **Authentication** → **Sign In / Providers** (o *Providers* → *Email*).
 2. Disattiva **Allow new users to sign up** → **Save**.
 3. Lascia attivo il provider **Email** (serve per il login con email e password).
+4. Sempre in **Authentication**, nelle impostazioni delle password (*Password Requirements*
+   o *Policies*): **lunghezza minima 12** e requisiti **minuscole, maiuscole e numeri**.
+   Se il piano lo permette, attiva anche **Leaked password protection** (blocca le password
+   già uscite in furti di dati noti).
 
 ## 4. Crea l'utente amministratore
 
