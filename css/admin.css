@@ -1,0 +1,204 @@
+/* =====================================================================
+   I VINI DI NICK – Stili del pannello di gestione (admin.html)
+   Si appoggia a style.css (variabili, header, campi .strumenti, badge).
+   1. Base   2. Pulsanti   3. Login   4. Dashboard e filtri
+   5. Card vino   6. Modale e form   7. Toast
+   ===================================================================== */
+
+/* ---------- 1. Base ---------- */
+body.admin {
+  padding-bottom: 2rem;
+  --bs-border-color: var(--bordo);
+  --bs-secondary-color: var(--testo-muto);
+}
+.testo-muto { color: var(--testo-muto) !important; }
+.testo-errore { color: #f2a7a0; font-size: .95rem; }
+.admin-avvio { min-height: 50vh; display: grid; place-items: center; }
+
+/* ---------- 2. Pulsanti ---------- */
+.btn { min-height: 44px; border-radius: 999px; font-family: var(--sans); font-weight: 500; }
+.btn-sm { min-height: 40px; }
+.btn-oro {
+  background: var(--oro); color: var(--nero); border: 1px solid var(--oro); padding-inline: 1.2rem;
+}
+.btn-oro:hover, .btn-oro:focus-visible { background: var(--oro-chiaro); border-color: var(--oro-chiaro); color: var(--nero); }
+.btn-oro:disabled { background: var(--oro); color: var(--nero); opacity: .6; }
+.btn.btn-oro-outline { background: transparent; justify-content: center; }
+.btn-campo {
+  background: var(--nero-soft); color: var(--testo); border: 1px solid var(--bordo);
+}
+.btn-campo:hover, .btn-campo:focus-visible { background: var(--nero-soft); color: var(--oro-chiaro); border-color: var(--oro); }
+.btn-elimina:hover, .btn-elimina:focus-visible { color: #f2a7a0; border-color: #f2a7a0; }
+
+/* ---------- 3. Login ---------- */
+.login { max-width: 400px; margin: 3rem auto 0; }
+.login h1 { font-size: 2.2rem; text-align: center; margin-bottom: .3rem; }
+.login h1 em { color: var(--oro); font-weight: 400; }
+.login-sotto { text-align: center; color: var(--testo-muto); margin-bottom: 1.75rem; }
+.avviso { border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .95rem; }
+.avviso-errore { background: rgba(242, 167, 160, .1); border: 1px solid rgba(242, 167, 160, .4); color: #f6c7c1; }
+.avviso code { color: var(--oro-chiaro); }
+
+/* Campi Bootstrap nel tema del sito */
+.admin .form-control, .admin .form-select {
+  background-color: var(--nero-card); color: var(--testo);
+  border: 1px solid var(--bordo); border-radius: 12px; min-height: 48px; font-size: 1rem;
+}
+.admin .input-group > .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.admin .input-group > .btn { border-radius: 0 12px 12px 0; }
+.admin textarea.form-control { min-height: 96px; }
+.admin .form-control:focus, .admin .form-select:focus {
+  background-color: var(--nero-card); color: var(--testo);
+  border-color: var(--oro); box-shadow: 0 0 0 3px rgba(212, 178, 106, .25);
+}
+.admin .form-control::placeholder { color: #8f8677; }
+.admin .form-label { color: var(--testo-muto); font-size: .9rem; margin-bottom: .3rem; }
+.admin .form-text { color: var(--testo-muto); font-size: .8rem; }
+.admin .form-check-input { background-color: var(--nero-soft); border-color: rgba(212, 178, 106, .45); cursor: pointer; }
+.admin .form-check-input:checked { background-color: var(--oro); border-color: var(--oro); }
+.admin .form-check-input:focus { box-shadow: 0 0 0 3px rgba(212, 178, 106, .25); border-color: var(--oro); }
+.admin .was-validated .form-control:invalid { border-color: #f2a7a0; }
+.admin .invalid-feedback { color: #f2a7a0; }
+
+/* Interruttori grandi, comodi da toccare */
+.interruttore { display: flex; align-items: center; gap: .55rem; padding-left: 0; min-height: 44px; }
+.interruttore .form-check-input { float: none; margin: 0; width: 2.8em; height: 1.5em; flex-shrink: 0; }
+.interruttore .form-check-label { cursor: pointer; font-size: .9rem; }
+
+/* ---------- 4. Dashboard e filtri ---------- */
+.dash-testa {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1.5rem 0 1rem;
+}
+.dash-testa h1 { font-size: clamp(2rem, 8vw, 2.8rem); margin: 0; }
+.dash-testa .conteggio { color: var(--testo-muto); font-size: .92rem; }
+
+.filtri-categoria {
+  display: flex; gap: .45rem; overflow-x: auto; padding: .35rem 0 .8rem; margin-bottom: .2rem;
+  scrollbar-width: none;
+}
+.filtri-categoria::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; min-height: 40px; padding: .35rem 1rem; border-radius: 999px;
+  background: var(--nero-card); color: var(--testo-muto); border: 1px solid var(--bordo);
+  font-family: var(--sans); font-size: .92rem;
+}
+.chip:hover { color: var(--testo); }
+.chip.attiva { background: var(--oro); color: var(--nero); border-color: var(--oro); font-weight: 500; }
+
+/* ---------- 5. Card vino ---------- */
+.admin-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+@media (min-width: 992px) { .admin-lista { grid-template-columns: 1fr 1fr; } }
+
+.admin-vino {
+  display: grid; grid-template-columns: 48px 1fr auto; gap: .2rem .8rem; align-items: center;
+  padding: .7rem .8rem; background: var(--nero-card);
+  border: 1px solid var(--bordo); border-radius: var(--raggio);
+}
+.admin-vino.non-disponibile { border-style: dashed; }
+.admin-vino.non-disponibile .admin-foto,
+.admin-vino.non-disponibile .admin-info,
+.admin-vino.non-disponibile .admin-prezzo { opacity: .5; }
+
+.admin-foto {
+  grid-row: span 2; align-self: start; width: 48px; height: 64px; border-radius: 8px; overflow: hidden;
+  background: #120f0d; display: grid; place-items: center; color: var(--testo-muto);
+}
+.admin-foto img { width: 100%; height: 100%; object-fit: cover; }
+.admin-info { display: flex; flex-direction: column; min-width: 0; }
+.admin-nome { font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; overflow-wrap: anywhere; }
+.admin-meta { color: var(--testo-muto); font-size: .85rem; }
+.admin-cat {
+  align-self: flex-start; margin-top: .25rem; font-size: .68rem; letter-spacing: .05em; text-transform: uppercase;
+  padding: .05rem .5rem; border-radius: 999px; border: 1px solid currentColor;
+}
+.cat-rossi { color: var(--c-rosso); }
+.cat-bianchi { color: var(--c-bianco); }
+.cat-bollicine { color: var(--c-bollicine); }
+.cat-rosati { color: var(--c-rosato); }
+.admin-prezzo { font-weight: 500; white-space: nowrap; align-self: start; }
+
+.admin-azioni {
+  grid-column: 2 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  flex-wrap: wrap; padding-top: .45rem; border-top: 1px solid var(--bordo); margin-top: .35rem;
+}
+.admin-bottoni { display: flex; gap: .4rem; }
+.admin-bottoni .btn { display: inline-flex; align-items: center; gap: .35rem; padding-inline: .9rem; }
+@media (max-width: 359px) { .admin-bottoni .btn span { display: none; } }
+
+/* ---------- 6. Modale e form ---------- */
+.modal-content {
+  background: var(--nero-card); color: var(--testo);
+  border: 1px solid var(--bordo); border-radius: var(--raggio);
+}
+.modal-header, .modal-footer { border-color: var(--bordo); }
+.modal-title { font-size: 1.4rem; }
+@media (max-width: 575.98px) { .modal-fullscreen-sm-down .modal-content { border-radius: 0; border: 0; } }
+
+.form-griglia { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .form-griglia { grid-template-columns: 190px 1fr; align-items: start; } }
+.foto-campo { max-width: 220px; margin: 0 auto; width: 100%; }
+.foto-anteprima {
+  aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden;
+  background: #120f0d; border: 1px dashed var(--bordo); display: grid; place-items: center;
+}
+.foto-anteprima img { width: 100%; height: 100%; object-fit: cover; }
+.foto-segnaposto { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: var(--testo-muto); font-size: .85rem; }
+.foto-segnaposto i { font-size: 2rem; }
+.foto-campo label.btn { cursor: pointer; }
+/* L'input file è nascosto: il focus da tastiera si mostra sul pulsante */
+.foto-campo:has(input[type="file"]:focus-visible) label.btn { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+fieldset legend.form-label { font-size: .9rem; float: none; }
+.badge-scelte { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.badge-scelte .form-check { display: flex; align-items: center; gap: .45rem; padding-left: 0; min-height: 40px; margin: 0; cursor: pointer; }
+.badge-scelte .form-check-input { float: none; margin: 0; width: 1.3em; height: 1.3em; }
+
+/* ---------- 7. Toast ---------- */
+.toast-container { z-index: 1090; }
+.toast {
+  background: var(--nero-soft); color: var(--testo); border: 1px solid var(--oro);
+  border-radius: 999px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+}
+.toast.toast-errore { border-color: #f2a7a0; }
+.toast-body { padding: .7rem 1.1rem; }
+
+/* Scheda completa nel modale */
+.scheda-completa {
+  border: 1px solid var(--bordo); border-radius: 12px; padding: .9rem .9rem 1rem;
+}
+.scheda-completa legend { float: none; width: auto; padding: 0 .4rem; margin-bottom: .4rem; font-size: 1rem; color: var(--oro-chiaro); }
+.scheda-completa legend small { color: var(--testo-muto); font-size: .8rem; }
+
+/* Intestazione: logo (→ carta pubblica) | I Vini di Nick Gestionale */
+.admin-marchio { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.admin-logo { display: block; flex: none; border-radius: 9px; line-height: 0; transition: transform .2s ease; }
+.admin-logo img { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--bordo); }
+.admin-logo:hover { transform: scale(1.06); }
+.admin-logo:hover img { border-color: var(--oro); }
+.admin-separatore { width: 1px; height: 28px; background: var(--bordo); flex: none; }
+.admin-titolo {
+  font-family: var(--serif); font-size: 1.2rem; color: var(--testo); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.admin-titolo em { color: var(--oro); }
+.admin-titolo small {
+  font-family: var(--sans); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--testo-muto); margin-left: .35rem; vertical-align: middle;
+}
+@media (max-width: 380px) { .admin-titolo { font-size: 1.05rem; } .admin-titolo small { margin-left: .2rem; } }
+
+/* Vino al calice */
+.dash-azioni { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.admin-etichette { display: flex; flex-wrap: wrap; gap: .3rem; }
+.admin-calice { color: var(--oro-chiaro); }
+.lista-calici { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.voce-calice { border: 1px solid var(--bordo); border-radius: 12px; padding: .7rem; display: grid; gap: .4rem; }
+.riga-calice { display: grid; grid-template-columns: 1fr 5.5rem auto auto; gap: .4rem; align-items: center; }
+.nuovo-calice .riga-calice { grid-template-columns: 1fr 5.5rem auto; }
+.campo-prezzo { text-align: right; }
+.nuovo-calice { border-top: 1px solid var(--bordo); padding-top: 1rem; }
+@media (max-width: 420px) {
+  .riga-calice { grid-template-columns: 1fr 4.6rem; }
+  .riga-calice .btn { width: 100%; }
+}

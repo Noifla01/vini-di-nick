@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
+  <!-- Il sito si è spostato su Cloudflare Pages: i vecchi link e i QR code di GitHub Pages portano qui -->
+  <script>if (location.hostname.endsWith('github.io')) location.replace('https://vini-di-nick.pages.dev' + location.pathname.replace(/^\/[^/]+/, '') + location.search + location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Carta dei vini · Le Tradizioni di Nick, Alfonsine</title>
   <meta name="description" content="La carta dei vini di Le Tradizioni di Nick ad Alfonsine: bianchi, rossi, bollicine e rosati selezionati per la cucina romagnola e le nostre pizze.">
@@ -16,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=1" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link visually-hidden-focusable" href="#contenuto">Vai al contenuto</a>
@@ -24,7 +26,7 @@
   <header class="header">
     <div class="container">
       <a href="index.html" class="marchio" aria-label="I Vini di Nick – torna alla carta">I Vini <em>di Nick</em></a>
-      <a href="https://www.letradizionidinick.it/" class="header-link" target="_blank" rel="noopener">Le Tradizioni di Nick <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="https://www.letradizionidinick.it/" class="header-logo" target="_blank" rel="noopener"><img src="img/logo-tradizioni.png" alt="Le Tradizioni di Nick – sito del ristorante (si apre in una nuova scheda)" width="214" height="54"></a>
     </div>
   </header>
 
@@ -41,11 +43,17 @@
     </section>
 
     <!-- Card delle categorie (generate da js/main.js con il numero di etichette) -->
-    <nav id="griglia-categorie" class="griglia-categorie" aria-label="Categorie della carta"></nav>
+    <nav id="griglia-categorie" class="griglia-categorie" aria-label="Categorie della carta" aria-busy="true"></nav>
+
+    <!-- Vino al calice: fasce e vini (generati da js/main.js) -->
+    <section id="al-calice" class="al-calice" aria-labelledby="titolo-calice" hidden>
+      <h2 id="titolo-calice" class="al-calice-titolo">Al calice</h2>
+      <div id="fasce-calice" class="fasce-calice"></div>
+    </section>
 
     <p class="nota-casa">
       <span class="badge-vino badge-casa">I Vini di Nick</span>
-      &nbsp;la nostra selezione della casa · Chiedi al personale per il vino al calice.
+      &nbsp;la nostra selezione della casa.
     </p>
   </main>
 
@@ -53,8 +61,8 @@
 
   <noscript><p class="text-center p-3">Per vedere la carta dei vini attiva JavaScript nel browser.</p></noscript>
 
-  <!-- 1) dati dei vini  2) logica del sito -->
-  <script src="js/vini.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <!-- 1) configurazione Supabase  2) logica del sito (legge i vini dal database; riserva: js/vini.js) -->
+  <script src="js/supabase-config.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

@@ -1,9 +1,14 @@
 /* =====================================================================
-   CARTA DEI VINI – I Vini di Nick
+   CARTA DEI VINI – I Vini di Nick  ·  COPIA DI RISERVA (BACKUP)
    ---------------------------------------------------------------------
-   QUESTO È L'UNICO FILE DA MODIFICARE PER AGGIORNARE LA CARTA.
+   ⚠ DALLA VERSIONE 2 LA CARTA SI GESTISCE DAL PANNELLO admin.html
+     (i dati veri sono nel database Supabase).
+   Questo file serve solo:
+     • come riserva, se Supabase non è configurato o non risponde;
+     • come sorgente per la migrazione iniziale (scripts/migra-vini.js).
+   Modificarlo NON cambia la carta online quando Supabase è attivo.
 
-   COME FARE:
+   FORMATO (se proprio serve aggiornare la riserva):
    • Cambiare un prezzo ......... modifica il numero in  prezzo: 28,
                                   (usa il PUNTO per i decimali: 28.5)
    • Togliere un vino finito .... metti  disponibile: false
@@ -20,9 +25,17 @@
                                   (se manca, compare un calice al suo posto)
 
    ATTENZIONE: ogni blocco termina con una virgola, le scritte vanno tra
-   "virgolette". Dopo il salvataggio, fai commit su GitHub: in 1-2 minuti
-   la carta online è aggiornata.
+   "virgolette".
    ===================================================================== */
+
+/* VINO AL CALICE – fasce di prezzo (nel database: tabella "calici").
+   Nei vini il campo  calice: "standard"  indica la fascia; senza campo = non al calice. */
+const CALICI = [
+  { id: "locale",   nome: "Calice locale",      prezzo: 4, ordine: 10 },
+  { id: "prosecco", nome: "Calice di Prosecco", prezzo: 5, ordine: 20 },
+  { id: "standard", nome: "Calice standard",    prezzo: 6, ordine: 30 },
+  { id: "premium",  nome: "Calice premium",     prezzo: 8, ordine: 40 },
+];
 
 const VINI = [
   {
@@ -36,7 +49,6 @@ const VINI = [
     prezzo: 12.0,
     prezzoCalice: null,
     descrizione: "Sangiovese di Romagna DOC riserva in formato piccolo (0,375l). Note di ciliegia e spezie.",
-    abbinamenti: "Tagliatelle al ragù, salumi romagnoli, piadina.",
     immagine: "img/vini/centurione.webp",
     badge: [],
     disponibile: true
@@ -45,14 +57,13 @@ const VINI = [
     id: "prugneto-sangiovese-superiore-doc",
     categoria: "rosso",
     nome: "Prugneto Sangiovese Superiore DOC",
-    cantina: "Podere del Nespoli",
+    cantina: "Poderi dal Nespoli",
     regione: "Emilia-Romagna",
     vitigni: "Sangiovese",
     annata: "2022",
     prezzo: 21.0,
     prezzoCalice: null,
     descrizione: "Sangiovese Superiore di Romagna, morbido e fruttato con spiccate note di prugna e viola.",
-    abbinamenti: "Carni rosse, primi piatti con ragù, formaggi di media stagionatura.",
     immagine: "img/vini/prugneto.webp",
     badge: [],
     disponibile: true
@@ -68,7 +79,6 @@ const VINI = [
     prezzo: 23.0,
     prezzoCalice: null,
     descrizione: "Romagna Sangiovese Superiore intenso, equilibrato e dal finale persistentemente tannico.",
-    abbinamenti: "Tagliatelle al ragù, grigliata di carne, piatti tradizionali.",
     immagine: "img/vini/centurione.webp",
     badge: [],
     disponibile: true
@@ -84,7 +94,6 @@ const VINI = [
     prezzo: 30.0,
     prezzoCalice: null,
     descrizione: "Sangiovese Riserva Biologico, corpo strutturato e note di frutti rossi maturi e legno finissimo.",
-    abbinamenti: "Arrosti, cacciagione, formaggi stagionati.",
     immagine: "img/vini/sassignolo.webp",
     badge: [
       "bio"
@@ -93,6 +102,7 @@ const VINI = [
   },
   {
     id: "rond-sangiovese-superiore",
+    calice: "standard",
     categoria: "rosso",
     nome: "Rondò Sangiovese Superiore",
     cantina: "De Stefanelli",
@@ -102,8 +112,7 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Sangiovese Superiore biologico romagnolo, profumo fresco di amarena e gusto armonico.",
-    abbinamenti: "Pizze rosse, grigliata di maiale, salumi.",
-    immagine: "img/vini/rondo.webp",
+    immagine: "img/vini-calice/rondo.webp",
     badge: [
       "bio"
     ],
@@ -120,7 +129,6 @@ const VINI = [
     prezzo: 40.0,
     prezzoCalice: null,
     descrizione: "Riserva eccellente da uve appassite, grande struttura, complessità aromatica e longevità.",
-    abbinamenti: "Brasati, caccia, formaggi stagionati.",
     immagine: "img/vini/domus-caia.webp",
     badge: [],
     disponibile: true
@@ -136,7 +144,6 @@ const VINI = [
     prezzo: 28.0,
     prezzoCalice: null,
     descrizione: "Cabernet Franc in purezza, note erbacee fini, pepe nero e spiccata eleganza al palato.",
-    abbinamenti: "Carni alla brace, arrosto di manzo.",
     immagine: "img/vini/red-blues.webp",
     badge: [],
     disponibile: true
@@ -152,7 +159,6 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Tipico rosso autoctono da uve Longanesi della pianura ravennate, potente e speziato.",
-    abbinamenti: "Carni rosse strutturate, stufati, castrato.",
     immagine: "img/vini/burson-2020.webp",
     badge: [],
     disponibile: true
@@ -168,7 +174,6 @@ const VINI = [
     prezzo: 24.0,
     prezzoCalice: null,
     descrizione: "Lambrusco iconico frizzante, colore scuro e profondo, sapore morbido e avvolgente.",
-    abbinamenti: "Pizza, salumi, cotechino, primi emiliani.",
     immagine: "img/vini/lambrusco.webp",
     badge: [],
     disponibile: true
@@ -184,7 +189,6 @@ const VINI = [
     prezzo: 50.0,
     prezzoCalice: null,
     descrizione: "Merlot Riserva di grande carattere, affinato in legno con note di prugna, cacao e vaniglia.",
-    abbinamenti: "Carni rosse, selvaggina, arrosti.",
     immagine: "img/vini/merlot.webp",
     badge: [],
     disponibile: true
@@ -200,7 +204,6 @@ const VINI = [
     prezzo: 24.0,
     prezzoCalice: null,
     descrizione: "Rosso friulano intenso, con sentori di mora selvatica, spezie scure e tannini decisi.",
-    abbinamenti: "Carni grigliate, umidi, formaggi stagionati.",
     immagine: "img/vini/refosco.webp",
     badge: [],
     disponibile: true
@@ -216,7 +219,6 @@ const VINI = [
     prezzo: 28.0,
     prezzoCalice: null,
     descrizione: "Blend ricco di frutti rossi, marmellata e balsamicità. Strutturato ed elegante.",
-    abbinamenti: "Carni rosse, cacciagione, formaggi maturi.",
     immagine: "img/vini/ronchedone.webp",
     badge: [],
     disponibile: true
@@ -232,13 +234,13 @@ const VINI = [
     prezzo: 23.0,
     prezzoCalice: null,
     descrizione: "Ripassato sulle vinacce dell'Amarone, avvolgente con spiccati sentori di ciliegia sotto spirito.",
-    abbinamenti: "Arrosti, grigliate miste, primi saporiti.",
     immagine: "img/vini/ripasso-bolla.webp",
     badge: [],
     disponibile: true
   },
   {
     id: "chianti-classico",
+    calice: "premium",
     categoria: "rosso",
     nome: "Chianti Classico",
     cantina: "Tenuta Lilliano",
@@ -248,8 +250,7 @@ const VINI = [
     prezzo: 28.0,
     prezzoCalice: null,
     descrizione: "Chianti Classico biologico toscano, fresco, sangiovese in purezza equilibrato e versatile.",
-    abbinamenti: "Bistecca, primi al ragù, pizze farcite.",
-    immagine: "img/vini/chianti-classico.webp",
+    immagine: "img/vini-calice/chianti-classico.webp",
     badge: [
       "bio"
     ],
@@ -266,7 +267,6 @@ const VINI = [
     prezzo: 45.0,
     prezzoCalice: null,
     descrizione: "Grande rosso toscano affinato in botte, austero, potente e dai tannini finissimi.",
-    abbinamenti: "Carni rosse elaborate, fiorentina, selvaggina.",
     immagine: "img/vini/brunello.webp",
     badge: [],
     disponibile: true
@@ -282,7 +282,6 @@ const VINI = [
     prezzo: 27.0,
     prezzoCalice: null,
     descrizione: "Montepulciano caldo e persistente, ricco di note di liquirizia, prugna e frutti di bosco.",
-    abbinamenti: "Arrosticini, carni rosse, primi strutturati.",
     immagine: "img/vini/incanto.webp",
     badge: [],
     disponibile: true
@@ -298,7 +297,6 @@ const VINI = [
     prezzo: 38.0,
     prezzoCalice: null,
     descrizione: "Riserva monumentale abruzzese, morbido, vellutato con note di vaniglia e tabacco.",
-    abbinamenti: "Grigliate complesse, brasati, formaggi stagionati.",
     immagine: "img/vini/inferi.webp",
     badge: [],
     disponibile: true
@@ -314,7 +312,6 @@ const VINI = [
     prezzo: 75.0,
     prezzoCalice: null,
     descrizione: "Formato Magnum 1,5lt della riserva Inferi, perfetto per occasioni speciali.",
-    abbinamenti: "Grandi cene a base di carne.",
     immagine: "img/vini/inferi.webp",
     badge: [],
     disponibile: true
@@ -330,7 +327,6 @@ const VINI = [
     prezzo: 180.0,
     prezzoCalice: null,
     descrizione: "Formato Jeroboam (3 Litri) della riserva Inferi in cassa di legno originale.",
-    abbinamenti: "Banchetti, cene celebrative.",
     immagine: "img/vini/inferi.webp",
     badge: [],
     disponibile: true
@@ -346,7 +342,6 @@ const VINI = [
     prezzo: 90.0,
     prezzoCalice: null,
     descrizione: "Amarone di straordinaria potenza ed eleganza, uve appassite e note di amarena e cioccolato.",
-    abbinamenti: "Brasati, cacciagione, formaggi erborinati.",
     immagine: "img/vini/amarone.webp",
     badge: [],
     disponibile: true
@@ -362,13 +357,13 @@ const VINI = [
     prezzo: 100.0,
     prezzoCalice: null,
     descrizione: "Il re dei rossi sardi, grande struttura, concentrazione e carattere mediterraneo.",
-    abbinamenti: "Carni rosse importanti, cinghiale, pecorino stagionato.",
     immagine: "img/vini/turriga.webp",
     badge: [],
     disponibile: true
   },
   {
     id: "burson-etichetta-blu",
+    calice: "locale",
     categoria: "rosso",
     nome: "Burson Etichetta Blu",
     cantina: "Randi",
@@ -378,8 +373,7 @@ const VINI = [
     prezzo: 15.0,
     prezzoCalice: null,
     descrizione: "Selezione speciale 'I Vini di Nick', rosso romagnolo giovane, fruttato e conviviale.",
-    abbinamenti: "Pizza, salumi, primi piatti di pasta.",
-    immagine: "img/vini/burson-casa.webp",
+    immagine: "img/vini-calice/burson-casa.webp",
     badge: [
       "casa"
     ],
@@ -387,6 +381,7 @@ const VINI = [
   },
   {
     id: "valbon-prosecco-doc-treviso-brut",
+    calice: "prosecco",
     categoria: "bollicine",
     nome: "Valbon Prosecco DOC Treviso Brut",
     cantina: "Follador",
@@ -396,8 +391,7 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Prosecco Brut perlage fine, profumo di mela verde e fiori bianchi.",
-    abbinamenti: "Aperitivo, fritture vegetali, pizza.",
-    immagine: "img/vini/follador.webp",
+    immagine: "img/vini-calice/follador.webp",
     badge: [],
     disponibile: true
   },
@@ -412,7 +406,6 @@ const VINI = [
     prezzo: 45.0,
     prezzoCalice: null,
     descrizione: "Prosecco Treviso Brut in formato Magnum (1,5 litri). Fresco e festoso.",
-    abbinamenti: "Aperitivo in compagnia, feste.",
     immagine: "img/vini/follador.webp",
     badge: [],
     disponibile: true
@@ -423,12 +416,11 @@ const VINI = [
     nome: "Santa Lucia Metodo Classico Extra Brut",
     cantina: "Santa Lucia",
     regione: "Emilia-Romagna",
-    vitigni: "Sangiovese vinificato in bianco",
+    vitigni: "Pinot Nero",
     annata: "2020",
     prezzo: 30.0,
     prezzoCalice: null,
-    descrizione: "Metodo classico romagnolo, bollicina secca, crosta di pane e grande mineralità.",
-    abbinamenti: "Antipasti di pesce, salumi, fritture.",
+    descrizione: "Metodo classico romagnolo Blanc de Noirs da Pinot Nero, bollicina secca, crosta di pane e grande mineralità.",
     immagine: "img/vini/prosecco-santa-lucia.webp",
     badge: [],
     disponibile: true
@@ -436,15 +428,14 @@ const VINI = [
   {
     id: "marramiero-metodo-classico-brut",
     categoria: "bollicine",
-    nome: "Marramiero Metodo Classico Brut",
+    nome: "Marramiero Spumante Brut",
     cantina: "Marramiero",
     regione: "Abruzzo",
     vitigni: "Chardonnay, Pinot Nero",
     annata: "2019",
     prezzo: 28.0,
     prezzoCalice: null,
-    descrizione: "Metodo Classico abruzzese affinato sui lieviti, spuma soffice e gusto persistente.",
-    abbinamenti: "Aperitivo, crudi di mare.",
+    descrizione: "Spumante Brut abruzzese da Chardonnay e Pinot Nero, spuma soffice e gusto fresco e persistente.",
     immagine: "img/vini/marramiero-brut.webp",
     badge: [],
     disponibile: true
@@ -454,13 +445,12 @@ const VINI = [
     categoria: "bollicine",
     nome: "Trento DOC Pas Dosé",
     cantina: "Letrari",
-    regione: "Trentino",
+    regione: "Trentino-Alto Adige",
     vitigni: "Chardonnay, Pinot Nero",
     annata: "2018",
     prezzo: 50.0,
     prezzoCalice: null,
     descrizione: "Trentodoc a dosaggio zero, lungo affinamento sui lieviti, rigoroso, fresco e verticale.",
-    abbinamenti: "Risotti, piatti di pesce raffinati.",
     immagine: "img/vini/letrari.webp",
     badge: [],
     disponibile: true
@@ -476,7 +466,6 @@ const VINI = [
     prezzo: 49.0,
     prezzoCalice: null,
     descrizione: "Franciacorta Riserva senza zuccheri aggiunti, perlage finissimo e sapore complesso.",
-    abbinamenti: "Pesce al forno, crostacei.",
     immagine: "img/vini/franciacorta-cantorie.webp",
     badge: [],
     disponibile: true
@@ -492,7 +481,6 @@ const VINI = [
     prezzo: 50.0,
     prezzoCalice: null,
     descrizione: "L'iconico Franciacorta simbolo di eleganza, equilibrio e freschezza fruttata.",
-    abbinamenti: "Aperitivo, crudi di mare, antipasti raffinati.",
     immagine: "img/vini/franciacorta-cuvee-ca-bosco.webp",
     badge: [],
     disponibile: true
@@ -508,7 +496,6 @@ const VINI = [
     prezzo: 59.0,
     prezzoCalice: null,
     descrizione: "Millesimato senza dosaggio, espressione pura del terroir Franciacortino.",
-    abbinamenti: "Primi piatti di pesce, carni bianche.",
     immagine: "img/vini/zero-ca-bosco.webp",
     badge: [],
     disponibile: true
@@ -524,7 +511,6 @@ const VINI = [
     prezzo: 59.0,
     prezzoCalice: null,
     descrizione: "Champagne francese a prevalenza Pinot Noir, note di pesca bianca, mela e spezie dolci.",
-    abbinamenti: "Aperitivo d'eccellenza, ostriche, sushi.",
     immagine: "img/vini/champagne-drappier.webp",
     badge: [],
     disponibile: true
@@ -540,7 +526,6 @@ const VINI = [
     prezzo: 55.0,
     prezzoCalice: null,
     descrizione: "Champagne storico di grande raffinatezza, fresco, minerale e con un perlage elegantissimo.",
-    abbinamenti: "Pesce crudo, aperitivi gourmet.",
     immagine: "img/vini/ayalaa.webp",
     badge: [],
     disponibile: true
@@ -556,7 +541,6 @@ const VINI = [
     prezzo: 190.0,
     prezzoCalice: null,
     descrizione: "La massima espressione di Ca' del Bosco. Franciacorta Riserva assoluto e indimenticabile.",
-    abbinamenti: "Alta cucina, grandi occasioni.",
     immagine: "img/vini/annamaria-clementi.webp",
     badge: [],
     disponibile: true
@@ -572,7 +556,6 @@ const VINI = [
     prezzo: 12.0,
     prezzoCalice: null,
     descrizione: "Lugana 'I Frati' in mezza bottiglia (0,375l). Fresco, floreale e agrumato.",
-    abbinamenti: "Antipasti magri, pesce di lago, pizza bianca.",
     immagine: "img/vini/lugana.webp",
     badge: [],
     disponibile: true
@@ -588,7 +571,6 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Albana secca di Romagna DOCG, corpo strutturato, note di albicocca e finale minerale.",
-    abbinamenti: "Piadina romagnola, minestre di pesce, risotti.",
     immagine: "img/vini/bluegrass.webp",
     badge: [],
     disponibile: true
@@ -604,7 +586,6 @@ const VINI = [
     prezzo: 25.0,
     prezzoCalice: null,
     descrizione: "Albana secca biologica romagnola, ricca di sapidità e profumi di campo.",
-    abbinamenti: "Cappelletti, primi piatti saporiti.",
     immagine: "img/vini/albarara.webp",
     badge: [
       "bio"
@@ -622,7 +603,6 @@ const VINI = [
     prezzo: 25.0,
     prezzoCalice: null,
     descrizione: "Bianco piemontese fresco e profumato, sentori di pera, fiori bianchi ed erbe aromatiche.",
-    abbinamenti: "Vitello tonnato, antipasti caldi di pesce.",
     immagine: "img/vini/langhe.webp",
     badge: [],
     disponibile: true
@@ -638,7 +618,6 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Il Lugana per eccellenza: sapido, minerale, con note di frutti bianchi e fiori.",
-    abbinamenti: "Pesce grigliato, primi delicati, aperitivo.",
     immagine: "img/vini/lugana.webp",
     badge: [],
     disponibile: true
@@ -654,7 +633,6 @@ const VINI = [
     prezzo: 26.0,
     prezzoCalice: null,
     descrizione: "Aromatico altoatesino intenso, note di lychee, rosa canina e spezie orientali.",
-    abbinamenti: "Cucina etnica, crostacei, formaggi erborinati.",
     immagine: "img/vini/traminer-pfistcher.webp",
     badge: [],
     disponibile: true
@@ -665,12 +643,11 @@ const VINI = [
     nome: "Gewürztraminer Südtirol",
     cantina: "Kossler",
     regione: "Trentino-Alto Adige",
-    vitigni: "Sauvignon Blanc",
+    vitigni: "Gewürztraminer",
     annata: "2023",
     prezzo: 24.0,
     prezzoCalice: null,
-    descrizione: "Sauvignon Blanc alpino, profumi freschi di sambuco, foglia di pomodoro e agrumi.",
-    abbinamenti: "Risotto agli asparagi, pesce d'acqua dolce.",
+    descrizione: "Gewürztraminer altoatesino aromatico, profumi di rosa, litchi e spezie dolci.",
     immagine: "img/vini/traminer-kossler.webp",
     badge: [],
     disponibile: true
@@ -686,13 +663,13 @@ const VINI = [
     prezzo: 24.0,
     prezzoCalice: null,
     descrizione: "Soave veneto tradizionale, note di camomilla, mandorla bianca e grande bevibilità.",
-    abbinamenti: "Antipasti di mare, risotti alle verdure.",
     immagine: "img/vini/soave.webp",
     badge: [],
     disponibile: true
   },
   {
     id: "pinot-grigio-colli-orientali",
+    calice: "standard",
     categoria: "bianco",
     nome: "Pinot Grigio Colli Orientali",
     cantina: "Bastianich",
@@ -702,13 +679,13 @@ const VINI = [
     prezzo: 24.0,
     prezzoCalice: null,
     descrizione: "Pinot Grigio corposo, minerale e con note di mela e pera matura.",
-    abbinamenti: "Carni bianche, zuppe di pesce, pasta con verdure.",
-    immagine: "img/vini/pinot-bianco.webp",
+    immagine: "img/vini-calice/pinot-bianco.webp",
     badge: [],
     disponibile: true
   },
   {
     id: "ribolla-gialla",
+    calice: "standard",
     categoria: "bianco",
     nome: "Ribolla Gialla",
     cantina: "Bastianich",
@@ -718,13 +695,13 @@ const VINI = [
     prezzo: 24.0,
     prezzoCalice: null,
     descrizione: "Bianco friulano dalla spiccata acidità e freschezza agrumata, perfetto per l'aperitivo.",
-    abbinamenti: "Fritture di pesce, prosciutto di San Daniele.",
-    immagine: "img/vini/ribolla.webp",
+    immagine: "img/vini-calice/ribolla.webp",
     badge: [],
     disponibile: true
   },
   {
     id: "rambela-famoso-frizzante",
+    calice: "locale",
     categoria: "bianco",
     nome: "Rambela Famoso Frizzante",
     cantina: "Randi",
@@ -734,8 +711,7 @@ const VINI = [
     prezzo: 15.0,
     prezzoCalice: null,
     descrizione: "Famoso di Bagnacavallo frizzante, aromi floreali spiccati per la linea 'I Vini di Nick'.",
-    abbinamenti: "Pizza, aperitivi, piadina estiva.",
-    immagine: "img/vini/rambela-casa.webp",
+    immagine: "img/vini-calice/rambela-casa.webp",
     badge: [
       "casa"
     ],
@@ -743,6 +719,7 @@ const VINI = [
   },
   {
     id: "scambio-igt-bianco",
+    calice: "locale",
     categoria: "bianco",
     nome: "Scambio IGT Bianco",
     cantina: "Randi",
@@ -752,8 +729,7 @@ const VINI = [
     prezzo: 15.0,
     prezzoCalice: null,
     descrizione: "Blend biologico fresco e profumato firmato Randi per la cantina di casa.",
-    abbinamenti: "Primi leggeri, pizze vegetariane, pesce.",
-    immagine: "img/vini/scambio-casa.webp",
+    immagine: "img/vini-calice/scambio-casa.webp",
     badge: [
       "casa",
       "bio"
@@ -771,7 +747,6 @@ const VINI = [
     prezzo: 16.0,
     prezzoCalice: null,
     descrizione: "Rosato romagnolo fresco e fruttato, con sentori di fragolina di bosco e melograno.",
-    abbinamenti: "Pizza, antipasti di salumi, tagliate di pesce.",
     immagine: "img/vini/follia-randi.webp",
     badge: [],
     disponibile: true
@@ -787,7 +762,6 @@ const VINI = [
     prezzo: 25.0,
     prezzoCalice: null,
     descrizione: "Rosato del Lago di Garda elegante, profumi di biancospino, amarena e melograno.",
-    abbinamenti: "Aperitivi raffinati, salumi, pizze gourmet.",
     immagine: "img/vini/rosa-dei-frati.webp",
     badge: [],
     disponibile: true

@@ -1,0 +1,29 @@
+{
+  "name": "vini-di-nick",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Carta dei vini di Le Tradizioni di Nick – script locali per foto e migrazione su Supabase",
+  "type": "module",
+  "scripts": {
+    "sito": "node scripts/server-locale.js",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:status": "supabase status",
+    "foto": "node scripts/migliora-foto.js",
+    "migra": "node scripts/migra-vini.js",
+    "migra:sql": "node scripts/migra-vini.js --solo-sql",
+    "foto:calice": "node scripts/aggiungi-calice.js",
+    "dist": "node scripts/prepara-pubblicazione.js",
+    "pubblica": "node scripts/prepara-pubblicazione.js && wrangler pages deploy dist --project-name vini-di-nick --branch main --commit-dirty=true"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "sharp": "^0.34.0",
+    "supabase": "^3.6.0",
+    "wrangler": "^4.173.1"
+  }
+}

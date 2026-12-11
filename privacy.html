@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
+  <!-- Il sito si è spostato su Cloudflare Pages: i vecchi link e i QR code di GitHub Pages portano qui -->
+  <script>if (location.hostname.endsWith('github.io')) location.replace('https://vini-di-nick.pages.dev' + location.pathname.replace(/^\/[^/]+/, '') + location.search + location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy e cookie · I Vini di Nick</title>
   <meta name="description" content="Informativa privacy e cookie della carta dei vini online di Le Tradizioni di Nick.">
@@ -17,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=1" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link visually-hidden-focusable" href="#contenuto">Vai al contenuto</a>
@@ -25,7 +27,7 @@
   <header class="header">
     <div class="container">
       <a href="index.html" class="marchio" aria-label="I Vini di Nick – torna alla carta">I Vini <em>di Nick</em></a>
-      <a href="https://www.letradizionidinick.it/" class="header-link" target="_blank" rel="noopener">Le Tradizioni di Nick <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="https://www.letradizionidinick.it/" class="header-logo" target="_blank" rel="noopener"><img src="img/logo-tradizioni.png" alt="Le Tradizioni di Nick – sito del ristorante (si apre in una nuova scheda)" width="214" height="54"></a>
     </div>
   </header>
 
@@ -34,7 +36,7 @@
 
   <main id="contenuto" class="container testo-legale">
     <h1>Privacy e cookie</h1>
-    <p class="small">Ultimo aggiornamento: 11 novembre 2026</p>
+    <p class="small">Ultimo aggiornamento: 11 dicembre 2026</p>
 
     <p>Questa carta dei vini online è una semplice pagina di consultazione: non ha moduli,
     non chiede registrazioni e non raccoglie dati personali dei clienti.</p>
@@ -49,7 +51,8 @@
     <p>Quando apri una pagina, il tuo browser comunica in automatico alcuni dati tecnici
     (ad esempio indirizzo IP, tipo di dispositivo, data e ora) ai servizi che la fanno funzionare:</p>
     <ul>
-      <li><strong>GitHub Pages</strong> (GitHub, Inc., Stati Uniti), che ospita il sito e registra l'indirizzo IP per motivi di sicurezza;</li>
+      <li><strong>Cloudflare Pages</strong> (Cloudflare, Inc., Stati Uniti), che ospita il sito e tratta l'indirizzo IP per consegnare le pagine e per motivi di sicurezza;</li>
+      <li><strong>Supabase</strong> (Supabase, Inc.), il database che contiene la carta dei vini e le foto delle bottiglie, con server nell'Unione Europea <span class="todo">[verifica la regione scelta per il progetto]</span>;</li>
       <li><strong>Google Fonts</strong> (Google Ireland Ltd.), che fornisce i caratteri tipografici;</li>
       <li><strong>jsDelivr</strong>, la rete che distribuisce i componenti grafici (Bootstrap).</li>
     </ul>
@@ -59,7 +62,10 @@
 
     <h2>Cookie</h2>
     <p>Questo sito <strong>non usa cookie di profilazione né strumenti di statistica</strong> e non
-    salva cookie propri sul tuo dispositivo: per questo non trovi alcun banner. La mappa non è
+    salva cookie propri sul tuo dispositivo: per questo non trovi alcun banner. La carta viene letta dal
+    database senza alcun login e senza memorizzare nulla nel browser. Solo la pagina riservata al personale del
+    ristorante, protetta da password, conserva nel browser di chi accede i dati tecnici della sessione
+    (strettamente necessari, art. 122 del Codice privacy). La mappa non è
     incorporata: il pulsante «Indicazioni» apre Google Maps in una nuova pagina, che segue le regole
     di Google. Lo stesso vale per i link a Instagram, Facebook, TikTok e al sito del ristorante.</p>
     <p>Puoi comunque gestire o cancellare i cookie dalle impostazioni del browser
@@ -71,14 +77,32 @@
     <p>Puoi chiedere accesso, rettifica o cancellazione dei dati che ti riguardano e opporti al
     trattamento (artt. 15-22 GDPR) contattando il titolare ai recapiti indicati sopra, e presentare
     reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+    <h2 id="crediti">Crediti fotografici</h2>
+    <p>Nelle foto dei vini serviti al calice, i calici vengono da foto di Wikimedia Commons,
+    scontornate e inserite accanto alle bottiglie:</p>
+    <ul>
+      <li>calice di rosso (Chianti Classico, Rondò, Burson):
+        <a href="https://commons.wikimedia.org/wiki/File:Red_Wine_Glass.jpg" target="_blank" rel="noopener">«Red Wine Glass»</a>
+        di André Karwath,
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.it" target="_blank" rel="noopener">CC BY-SA 3.0</a>;</li>
+      <li>calice di bianco (Ribolla Gialla, Pinot Grigio, Scambio, Rambela):
+        <a href="https://commons.wikimedia.org/wiki/File:White_Wine_Glas.jpg" target="_blank" rel="noopener">«White Wine Glas»</a>
+        di André Karwath,
+        <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.it" target="_blank" rel="noopener">CC BY-SA 2.5</a>;</li>
+      <li>flûte (Prosecco Valbon):
+        <a href="https://commons.wikimedia.org/wiki/File:Verre_Champagne.jpg" target="_blank" rel="noopener">«Verre Champagne»</a>
+        di Berndt Fernow, pubblico dominio.</li>
+    </ul>
+    <p>Le foto dei vini che contengono un calice con licenza CC BY-SA sono distribuite con la stessa licenza.</p>
   </main>
 
   <footer id="footer" class="footer"></footer>
 
   <noscript><p class="text-center p-3">Per vedere la carta dei vini attiva JavaScript nel browser.</p></noscript>
 
-  <!-- 1) dati dei vini  2) logica del sito -->
-  <script src="js/vini.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <!-- 1) configurazione Supabase  2) logica del sito (legge i vini dal database; riserva: js/vini.js) -->
+  <script src="js/supabase-config.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

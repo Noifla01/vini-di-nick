@@ -1,35 +1,50 @@
 # I Vini di Nick – Carta dei vini online
 
-Sito statico (HTML + CSS + Bootstrap 5.3 + JavaScript vanilla), senza backend né database.
+Web app per la carta dei vini di Le Tradizioni di Nick (Alfonsine):
+pagine statiche (HTML + CSS + Bootstrap 5.3 + JavaScript vanilla) che leggono i vini
+da un database **Supabase**, con un **pannello di gestione** protetto da login.
 Si apre dai QR code stampati sulla carta cartacea ed è pensato per smartphone.
+
+👉 **Prima configurazione:** segui [GUIDA-SUPABASE.md](GUIDA-SUPABASE.md).
 
 ## Struttura
 
 ```
-index.html        pagina iniziale con le 4 categorie
-bianchi.html      vini bianchi
-rossi.html        vini rossi
-bollicine.html    bollicine
-rosati.html       rosati
-privacy.html      informativa privacy e cookie
-css/style.css     grafica
-js/vini.js        ← I DATI DEI VINI (unico file da modificare per la carta)
-js/main.js        logica del sito + dati del locale (footer)
-img/vini/         foto delle bottiglie (WebP, 480×640)
-img/favicon.svg   icona della scheda
+index.html            pagina iniziale con le 4 categorie
+bianchi.html          vini bianchi
+rossi.html            vini rossi
+bollicine.html        bollicine
+rosati.html           rosati
+privacy.html          informativa privacy e cookie
+admin.html            pannello di gestione (login, non collegato dal sito)
+css/style.css         grafica del sito
+css/admin.css         grafica del pannello
+js/supabase-config.js URL e chiave pubblica di Supabase
+js/main.js            logica del sito + dati del locale (footer)
+js/admin.js           logica del pannello
+js/vini.js            copia di riserva della carta (usata se Supabase non risponde)
+js/schede.js          copia di riserva delle schede dettagliate (finestra del vino)
+img/vini/             foto originali delle bottiglie (WebP, 480×640)
+img/vini-calice/      foto con il calice accanto alla bottiglia (npm run foto:calice)
+supabase/migrations/  tabella, regole di sicurezza (RLS), bucket foto
+supabase/config.jsonc configurazione Supabase locale in Docker (porte 553xx)
+supabase/seed.sql     i 47 vini iniziali in SQL
+scripts/              migliora-foto.js e migra-vini.js (solo sul tuo computer)
 ```
 
 ## Aggiornare la carta
 
-Apri `js/vini.js` (anche dal sito di GitHub: apri il file → icona matita → modifica → "Commit changes"):
+Dal pannello **admin.html** (anche dallo smartphone):
 
-- **prezzo:** cambia `prezzo: 28,` (decimali con il punto: `28.5`)
-- **vino finito:** `disponibile: false` (sparisce dalla carta, non serve cancellarlo)
-- **nuovo vino:** copia un blocco `{ ... },`, cambia i dati e usa un `id` nuovo
-- **foto nuova:** carica il file in `img/vini/` (meglio verticale 3:4, WebP o JPG) e scrivi il percorso in `immagine`
+- **vino finito:** interruttore *Disponibile*. Sulla carta resta visibile, attenuato,
+  con la scritta *Momentaneamente non disponibile*; i clienti possono nasconderlo.
+- **prezzo, descrizione, badge:** *Modifica*.
+- **nuovo vino:** *Aggiungi vino*, con foto scattata o scelta dal telefono
+  (ritagliata a 3:4 e compressa automaticamente).
+- **eliminare:** *Elimina*, con conferma.
 
-Dopo il commit, GitHub Pages aggiorna il sito in 1-2 minuti.
-Se modifichi `css/style.css` o `js/main.js`, aumenta il numero `?v=1` → `?v=2` nei file HTML.
+Le modifiche sono online subito, senza commit.
+Se modifichi `css/*.css` o `js/*.js`, aumenta il numero `?v=2` → `?v=3` nei file HTML.
 
 ## Dati del locale
 
@@ -37,9 +52,20 @@ In cima a `js/main.js` (oggetto `LOCALE`): indirizzo, telefono, social,
 **ragione sociale e P.IVA da completare**, link portfolio Noifla.
 Completa anche i campi gialli in `privacy.html`.
 
-## Pubblicazione su GitHub Pages
+## Pubblicazione su Cloudflare Pages
 
-1. Carica il **contenuto** di questa cartella nella radice del repository (index.html in primo piano).
-2. Settings → Pages → Source: "Deploy from a branch" → `main` / `/ (root)` → Save.
-3. Indirizzo: `https://noifla01.github.io/cantina-nick/`
-# vini-di-nick
+Il sito è ospitato su **Cloudflare Pages**, progetto `vini-di-nick`:
+**https://vini-di-nick.pages.dev/**
+
+```powershell
+npm run pubblica
+```
+
+copia in `dist/` solo i file del sito (niente script, database, `.env`) e la carica
+su Cloudflare. La prima volta chiede il login: `npx wrangler login`.
+
+Il vecchio indirizzo GitHub Pages (`https://noifla01.github.io/vini-di-nick/`) resta attivo
+solo per **reindirizzare** al nuovo: i QR code già stampati continuano a funzionare.
+Per i QR nuovi usa l'indirizzo Cloudflare.
+
+`.env`, `node_modules/` e `img/vini-ottimizzate/` sono esclusi da git (`.gitignore`).

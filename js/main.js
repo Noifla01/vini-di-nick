@@ -1,13 +1,16 @@
 /* =====================================================================
-   I VINI DI NICK – Script principale (JavaScript vanilla, nessun backend)
+   I VINI DI NICK – Script principale (JavaScript vanilla)
    1. Dati del locale (footer, contatti)
-   2. Categorie
+   2. Categorie e badge
    3. Utility
-   4. Parti comuni: barra categorie + footer
-   5. Home: card categorie con numero di etichette
-   6. Pagina categoria: lista, ricerca, ordinamento
-   7. Avvio
-   I vini sono in js/vini.js (unico file da modificare per la carta).
+   4. Caricamento vini: Supabase → riserva js/vini.js
+   5. Parti comuni: barra categorie + footer
+   6. Home: card categorie con numero di etichette + vino al calice
+   7. Pagina categoria: lista, ricerca, ordinamento, non disponibili
+   8. Finestra di dettaglio del vino (scheda completa)
+   9. Avvio
+   I vini si gestiscono dal pannello admin.html (database Supabase).
+   La configurazione di Supabase è in js/supabase-config.js.
    ===================================================================== */
 
 /* ---------- 1. Dati del locale ---------- */
@@ -28,24 +31,26 @@ const LOCALE = {
   // DA COMPLETARE con i dati della visura camerale
   ragioneSociale: '[Le Tradizioni S.r.l.]',
   piva: '[02596840393]',
-  // Link portfolio Noifla (lasciare '#' finché non è online)
-  noifla: '#',
+  // Sito di Noifla Digital Studio (per ora su Cloudflare Pages, senza dominio proprio)
+  noifla: 'https://noifla-digital-studio.pages.dev/',
 };
 
-/* ---------- 2. Categorie ---------- */
+/* ---------- 2. Categorie e badge ---------- */
+// Le chiavi coincidono con la colonna "categoria" del database
 const CATEGORIE = {
-  bianco:    { titolo: 'Bianchi',   pagina: 'bianchi.html',   icona: 'calice' },
-  rosso:     { titolo: 'Rossi',     pagina: 'rossi.html',     icona: 'calice' },
+  bianchi:   { titolo: 'Bianchi',   pagina: 'bianchi.html',   icona: 'calice' },
+  rossi:     { titolo: 'Rossi',     pagina: 'rossi.html',     icona: 'calice' },
   bollicine: { titolo: 'Bollicine', pagina: 'bollicine.html', icona: 'flute'  },
-  rosato:    { titolo: 'Rosati',    pagina: 'rosati.html',    icona: 'calice' },
+  rosati:    { titolo: 'Rosati',    pagina: 'rosati.html',    icona: 'calice' },
 };
 
-const BADGE = {
-  casa:        { testo: 'I Vini di Nick', classe: 'badge-casa' },
-  bio:         { testo: 'Biologico',      classe: 'badge-bio' },
-  novita:      { testo: 'Novità',         classe: 'badge-novita' },
-  consigliato: { testo: 'Consigliato',    classe: 'badge-consigliato' },
-};
+// Colonna booleana del database → etichetta mostrata
+const BADGE = [
+  { campo: 'badge_casa',        testo: 'I Vini di Nick', classe: 'badge-casa' },
+  { campo: 'badge_bio',         testo: 'Biologico',      classe: 'badge-bio' },
+  { campo: 'badge_novita',      testo: 'Novità',         classe: 'badge-novita' },
+  { campo: 'badge_consigliato', testo: 'Consigliato',    classe: 'badge-consigliato' },
+];
 
 // Regione mostrata per prima (vini del territorio), le altre in ordine alfabetico
 const REGIONE_PRIMA = 'Emilia-Romagna';
@@ -54,12 +59,12 @@ const REGIONE_PRIMA = 'Emilia-Romagna';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const euro = n => '€ ' + Number(n).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const euro = n => '€ ' + Number(n).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // Testo senza accenti e minuscolo, per una ricerca più tollerante
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-const viniDisponibili = () => (typeof VINI !== 'undefined' ? VINI : []).filter(v => v.disponibile !== false);
+const etichette = n => `${n} ${n === 1 ? 'etichetta' : 'etichette'}`;
 
 function iconaCalice(tipo) {
   if (tipo === 'flute') {
@@ -77,7 +82,88 @@ function iconaCalice(tipo) {
   </svg>`;
 }
 
-/* ---------- 4. Parti comuni ---------- */
+/* ---------- 4. Caricamento vini ---------- */
+const CAMPI = 'id,slug,nome,cantina,categoria,regione,vitigni,annata,prezzo,descrizione,immagine_url,' +
+  'disponibile,badge_casa,badge_bio,badge_novita,badge_consigliato,ordine,calice,' +
+  'denominazione,gradazione,affinamento,temperatura,scheda';
+const CAMPI_SCHEDA = ['denominazione', 'gradazione', 'affinamento', 'temperatura', 'scheda'];
+
+// Legge una tabella da Supabase (API REST, sola lettura, nessun cookie né sessione)
+async function leggiSupabase(percorso) {
+  const cfg = window.SUPABASE_CONFIG || {};
+  if (!cfg.url || !cfg.anonKey) throw new Error('Supabase non configurato');
+
+  const headers = { apikey: cfg.anonKey };
+  // Le vecchie chiavi anon sono JWT ("eyJ…") e vanno anche in Authorization;
+  // le nuove "sb_publishable_…" bastano nell'header apikey.
+  if (cfg.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${cfg.anonKey}`;
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const url = `${cfg.url.replace(/\/+$/, '')}/rest/v1/${percorso}`;
+    const r = await fetch(url, { headers, signal: ctrl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error(`Supabase ha risposto ${r.status}`);
+    const dati = await r.json();
+    if (!Array.isArray(dati)) throw new Error('Risposta non valida');
+    return dati;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const viniDaSupabase = () => leggiSupabase(`vini?select=${CAMPI}&order=ordine.asc,nome.asc`);
+// Le fasce al calice sono facoltative: se la tabella non c'è ancora, nessun calice
+const caliciDaSupabase = () => leggiSupabase('calici?select=id,nome,prezzo,ordine&order=ordine.asc').catch(() => []);
+
+// Carica uno script una sola volta; se manca si prosegue comunque
+const caricaScript = src => new Promise(resolve => {
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = s.onerror = () => resolve();
+  document.head.appendChild(s);
+});
+
+// Riserva: carica js/vini.js e js/schede.js solo quando servono e li converte nel formato del database
+async function viniDaBackup() {
+  const converti = () => {
+    const cat = { bianco: 'bianchi', rosso: 'rossi', bollicine: 'bollicine', rosato: 'rosati' };
+    const schede = typeof SCHEDE !== 'undefined' ? SCHEDE : {};
+    return (typeof VINI !== 'undefined' ? VINI : []).map((v, i) => {
+      const b = new Set(v.badge || []);
+      return {
+        ...Object.fromEntries(CAMPI_SCHEDA.map(c => [c, schede[v.id]?.[c] || ''])),
+        id: v.id, slug: v.id, nome: v.nome, calice: v.calice || null, cantina: v.cantina, categoria: cat[v.categoria] || v.categoria,
+        regione: v.regione === 'Trentino' ? 'Trentino-Alto Adige' : v.regione,
+        vitigni: v.vitigni, annata: v.annata, prezzo: v.prezzo, descrizione: v.descrizione,
+        immagine_url: v.immagine, disponibile: v.disponibile !== false,
+        badge_casa: b.has('casa'), badge_bio: b.has('bio'),
+        badge_novita: b.has('novita'), badge_consigliato: b.has('consigliato'), ordine: i,
+      };
+    });
+  };
+  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=8');
+  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=7');
+  return converti();
+}
+
+// Restituisce { vini, calici }: dal database, oppure dalla copia di riserva
+async function caricaDati() {
+  try {
+    const [vini, calici] = await Promise.all([viniDaSupabase(), caliciDaSupabase()]);
+    return { vini, calici };
+  } catch (e) {
+    console.info('[I Vini di Nick] Uso la carta di riserva (js/vini.js):', e.message);
+    const vini = await viniDaBackup();
+    return { vini, calici: typeof CALICI !== 'undefined' ? CALICI : [] };
+  }
+}
+
+// Fasce al calice per id (riempita all'avvio)
+let FASCE = new Map();
+const prezzoCalice = n => '€ ' + Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2, minimumFractionDigits: Number(n) % 1 ? 2 : 0 });
+
+/* ---------- 5. Parti comuni ---------- */
 function renderBarraCategorie(attiva) {
   const el = document.getElementById('barra-categorie');
   if (!el) return;
@@ -118,6 +204,7 @@ function renderFooter() {
       <div class="footer-legale">
         <span>© ${new Date().getFullYear()} ${esc(L.ragioneSociale)} – P.IVA ${esc(L.piva)}</span>
         <a href="privacy.html">Privacy e cookie</a>
+        <a href="admin.html" rel="nofollow" class="link-area"><i class="bi bi-person-lock me-1" aria-hidden="true"></i>Area personale</a>
         <a href="${L.noifla}" target="_blank" rel="noopener noreferrer" class="credit-link"
            aria-label="Created by Noifla Digital Studio (si apre in una nuova scheda)">
           <svg class="credit-icon" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false">
@@ -135,56 +222,84 @@ function renderFooter() {
     </div>`;
 }
 
-/* ---------- 5. Home ---------- */
-function renderHome() {
+/* ---------- 6. Home ---------- */
+// Sezione "Al calice": una card per fascia con prezzo e vini (solo i disponibili)
+function renderCalici(vini) {
+  const sezione = document.getElementById('al-calice');
+  const el = document.getElementById('fasce-calice');
+  if (!sezione || !el) return;
+  const fasce = [...FASCE.values()].sort((a, b) => a.ordine - b.ordine)
+    .map(f => ({ ...f, vini: vini.filter(v => v.calice === f.id && v.disponibile) }))
+    .filter(f => f.vini.length);
+  sezione.hidden = fasce.length === 0;
+  el.innerHTML = fasce.map(f => `
+    <article class="fascia-calice">
+      <header>
+        <h3>${esc(f.nome)}</h3>
+        <span class="fascia-prezzo">${prezzoCalice(f.prezzo)}</span>
+      </header>
+      <ul>
+        ${f.vini.map(v => {
+          const cat = CATEGORIE[v.categoria];
+          return `<li><a href="${cat ? cat.pagina : 'index.html'}#vino=${encodeURIComponent(chiaveVino(v))}">
+            <span class="punto punto-${esc(v.categoria)}" aria-hidden="true"></span>
+            <span><span class="fc-nome">${esc(v.nome)}</span> <span class="fc-cantina">${esc(v.cantina)}</span></span>
+          </a></li>`;
+        }).join('')}
+      </ul>
+    </article>`).join('');
+}
+
+function renderHome(vini) {
   const el = document.getElementById('griglia-categorie');
   if (!el) return;
-  const vini = viniDisponibili();
+  el.removeAttribute('aria-busy');
   el.innerHTML = Object.entries(CATEGORIE).map(([k, c]) => {
-    const n = vini.filter(v => v.categoria === k).length;
+    const n = vini.filter(v => v.categoria === k && v.disponibile).length;
     return `
       <a href="${c.pagina}" class="card-categoria card-${k}">
         <span class="card-icona">${iconaCalice(c.icona)}</span>
         <span class="card-titolo">${c.titolo}</span>
-        <span class="card-conteggio">${n} ${n === 1 ? 'etichetta' : 'etichette'}</span>
+        <span class="card-conteggio">${vini.length ? etichette(n) : '&nbsp;'}</span>
         <i class="bi bi-arrow-right card-freccia" aria-hidden="true"></i>
       </a>`;
   }).join('');
 }
 
-/* ---------- 6. Pagina categoria ---------- */
-function cardVino(v) {
-  const badge = (v.badge || []).filter(b => BADGE[b])
-    .map(b => `<span class="badge-vino ${BADGE[b].classe}">${BADGE[b].testo}</span>`).join('');
-  const dettagli = [v.vitigni, v.annata].filter(Boolean).map(esc).join(' · ');
-  const foto = v.immagine
-    ? `<img src="${esc(v.immagine)}" alt="Bottiglia di ${esc(v.nome)}" width="480" height="640" loading="lazy"
-         onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'foto-vuota',innerHTML:iconaCalice('calice')}))">`
-    : `<span class="foto-vuota">${iconaCalice('calice')}</span>`;
+/* ---------- 7. Pagina categoria ---------- */
+const htmlBadge = v => {
+  const stato = v.disponibile ? '' : '<span class="badge-vino badge-nd">Momentaneamente non disponibile</span>';
+  return stato + BADGE.filter(b => v[b.campo])
+    .map(b => `<span class="badge-vino ${b.classe}">${b.testo}</span>`).join('');
+};
 
+const htmlFoto = (v, lazy = true) => v.immagine_url
+  ? `<img src="${esc(v.immagine_url)}" alt="Bottiglia di ${esc(v.nome)}" width="480" height="640"${lazy ? ' loading="lazy"' : ''}
+       onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'foto-vuota',innerHTML:iconaCalice('calice')}))">`
+  : `<span class="foto-vuota">${iconaCalice('calice')}</span>`;
+
+// Chiave del vino nell'indirizzo (#vino=...) e nei data-attribute
+const chiaveVino = v => String(v.slug || v.id);
+
+function cardVino(v) {
+  const badge = htmlBadge(v);
+  const dettagli = [v.vitigni, v.annata].filter(Boolean).map(esc).join(' · ');
   return `
-    <li class="vino">
-      <details>
-        <summary>
-          <span class="vino-foto">${foto}</span>
-          <span class="vino-testo">
-            <span class="vino-nome">${esc(v.nome)}</span>
-            <span class="vino-cantina">${esc(v.cantina)}</span>
-            <span class="vino-info">${dettagli}</span>
-            ${badge ? `<span class="vino-badge">${badge}</span>` : ''}
-          </span>
-          <span class="vino-prezzo">
-            ${euro(v.prezzo)}
-            ${v.prezzoCalice ? `<small>calice ${euro(v.prezzoCalice)}</small>` : ''}
-            <i class="bi bi-chevron-down vino-apri" aria-hidden="true"></i>
-          </span>
-        </summary>
-        <div class="vino-dettagli">
-          <p>${esc(v.descrizione)}</p>
-          ${v.abbinamenti ? `<p class="vino-abbinamenti"><i class="bi bi-egg-fried me-1" aria-hidden="true"></i><strong>Abbinamenti:</strong> ${esc(v.abbinamenti)}</p>` : ''}
-          <p class="vino-regione"><i class="bi bi-geo me-1" aria-hidden="true"></i>${esc(v.regione)}</p>
-        </div>
-      </details>
+    <li class="vino${v.disponibile ? '' : ' non-disponibile'}">
+      <button type="button" class="vino-scheda" data-vino="${esc(chiaveVino(v))}" aria-haspopup="dialog">
+        <span class="vino-foto">${htmlFoto(v)}</span>
+        <span class="vino-testo">
+          <span class="vino-nome">${esc(v.nome)}</span>
+          <span class="vino-cantina">${esc(v.cantina)}</span>
+          <span class="vino-info">${dettagli}</span>
+          ${badge ? `<span class="vino-badge">${badge}</span>` : ''}
+        </span>
+        <span class="vino-prezzo">
+          ${euro(v.prezzo)}
+          ${FASCE.has(v.calice) ? `<small class="vino-calice">calice ${prezzoCalice(FASCE.get(v.calice).prezzo)}</small>` : ''}
+          <span class="vino-apri"><span>Scheda</span><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
     </li>`;
 }
 
@@ -196,31 +311,39 @@ function ordinaRegioni(a, b) {
   return a.localeCompare(b, 'it');
 }
 
-function renderCategoria(cat) {
+// I non disponibili vanno sempre in fondo, a parità del resto
+const disponibiliPrima = fn => (a, b) => (b.disponibile - a.disponibile) || fn(a, b);
+
+function renderCategoria(cat, viniTutti) {
   const lista = document.getElementById('lista-vini');
   const cerca = document.getElementById('cerca');
   const ordina = document.getElementById('ordina');
+  const nascondi = document.getElementById('nascondi-nd');
   const conteggio = document.getElementById('conteggio');
   const vuoto = document.getElementById('nessun-risultato');
-  const tutti = viniDisponibili().filter(v => v.categoria === cat);
+  const tutti = viniTutti.filter(v => v.categoria === cat);
+  const nd = tutti.filter(v => !v.disponibile).length;
 
-  conteggio.textContent = `${tutti.length} ${tutti.length === 1 ? 'etichetta' : 'etichette'}`;
+  conteggio.textContent = etichette(tutti.length - nd) + (nd ? ` · ${nd} non ${nd === 1 ? 'disponibile' : 'disponibili'}` : '');
+  if (nascondi) nascondi.closest('.interruttore-nd').hidden = nd === 0;
 
   function disegna() {
     const q = norm(cerca.value.trim());
     const modo = ordina.value;
-    let vini = tutti.filter(v => !q ||
-      norm([v.nome, v.cantina, v.vitigni, v.regione, v.annata].join(' ')).includes(q));
+    const vini = tutti.filter(v =>
+      (!nascondi?.checked || v.disponibile) &&
+      (!q || norm([v.nome, v.cantina, v.vitigni, v.regione, v.annata, v.denominazione].join(' ')).includes(q)));
 
     vuoto.hidden = vini.length > 0;
+    lista.removeAttribute('aria-busy');
 
     if (modo === 'regione') {
       const gruppi = {};
-      vini.forEach(v => (gruppi[v.regione] ||= []).push(v));
+      vini.forEach(v => (gruppi[v.regione || 'Altro'] ||= []).push(v));
       lista.innerHTML = Object.keys(gruppi).sort(ordinaRegioni).map(r => `
         <section class="gruppo-regione" aria-label="${esc(r)}">
           <h2 class="titolo-regione">${esc(r)} <span>${gruppi[r].length}</span></h2>
-          <ul class="lista">${gruppi[r].sort((a, b) => a.prezzo - b.prezzo).map(cardVino).join('')}</ul>
+          <ul class="lista">${gruppi[r].sort(disponibiliPrima((a, b) => a.prezzo - b.prezzo)).map(cardVino).join('')}</ul>
         </section>`).join('');
     } else {
       const fn = {
@@ -228,17 +351,108 @@ function renderCategoria(cat) {
         'prezzo-giu': (a, b) => b.prezzo - a.prezzo,
         'nome': (a, b) => a.nome.localeCompare(b.nome, 'it'),
       }[modo];
-      lista.innerHTML = `<ul class="lista">${vini.sort(fn).map(cardVino).join('')}</ul>`;
+      lista.innerHTML = `<ul class="lista">${vini.sort(disponibiliPrima(fn)).map(cardVino).join('')}</ul>`;
     }
   }
 
   cerca.addEventListener('input', disegna);
   ordina.addEventListener('change', disegna);
+  nascondi?.addEventListener('change', disegna);
   disegna();
 }
 
-/* ---------- 7. Avvio ---------- */
-document.addEventListener('DOMContentLoaded', () => {
+/* ---------- 8. Finestra di dettaglio ---------- */
+// <dialog> nativo: focus intrappolato, tasto Esc e accessibilità già gestiti dal browser.
+// Il tasto "indietro" del telefono chiude la finestra invece di uscire dalla pagina.
+function preparaDettaglio(vini) {
+  const perChiave = new Map(vini.map(v => [chiaveVino(v), v]));
+  const dlg = document.createElement('dialog');
+  dlg.className = 'dialogo-vino';
+  dlg.setAttribute('aria-labelledby', 'dv-nome');
+  document.body.appendChild(dlg);
+
+  const riga = (etichetta, valore) => valore
+    ? `<div><dt>${etichetta}</dt><dd>${esc(valore)}</dd></div>` : '';
+
+  function contenuto(v) {
+    const cat = CATEGORIE[v.categoria];
+    const paragrafi = String(v.scheda || v.descrizione || '')
+      .split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+      .map(p => `<p>${esc(p)}</p>`).join('');
+    const tecnica = [
+      riga('Denominazione', v.denominazione),
+      riga('Vitigni', v.vitigni),
+      riga('Annata', v.annata),
+      riga('Regione', v.regione),
+      riga('Gradazione', v.gradazione),
+      riga('Vinificazione e affinamento', v.affinamento),
+      riga('Servire a', v.temperatura),
+    ].join('');
+    const badge = htmlBadge(v);
+    return `
+      <div class="dv-scheda dv-${esc(v.categoria)}${v.disponibile ? '' : ' non-disponibile'}">
+        <button type="button" class="dv-chiudi" aria-label="Chiudi la scheda"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="dv-foto">${htmlFoto(v, false)}</div>
+        <div class="dv-testo">
+          <p class="dv-sopra">${esc(cat ? cat.titolo : '')}${v.regione ? ' · ' + esc(v.regione) : ''}</p>
+          <h2 id="dv-nome" class="dv-nome">${esc(v.nome)}</h2>
+          <p class="dv-cantina">${esc(v.cantina)}</p>
+          ${badge ? `<div class="vino-badge dv-badge">${badge}</div>` : ''}
+          <p class="dv-prezzo">${euro(v.prezzo)} <span>a bottiglia</span></p>
+          ${FASCE.has(v.calice) ? `<p class="dv-calice"><span class="dv-calice-icona" aria-hidden="true">${iconaCalice(v.categoria === 'bollicine' ? 'flute' : 'calice')}</span> Anche al calice: <strong>${prezzoCalice(FASCE.get(v.calice).prezzo)}</strong> <span>· ${esc(FASCE.get(v.calice).nome)}</span></p>` : ''}
+          ${paragrafi ? `<div class="dv-descrizione">${paragrafi}</div>` : ''}
+          ${tecnica ? `<h3 class="dv-titoletto">Scheda tecnica</h3><dl class="dv-tecnica">${tecnica}</dl>` : ''}
+          <p class="dv-nota">Annata, gradazione e affinamento possono variare: per dettagli chiedi al personale.</p>
+        </div>
+      </div>`;
+  }
+
+  let aperto = null;          // elemento da cui è partita l'apertura (per restituire il focus)
+  let conStoria = false;      // true se l'apertura ha aggiunto una voce alla cronologia
+
+  function apri(chiave, { storia = true, origine = null } = {}) {
+    const v = perChiave.get(chiave);
+    if (!v) return false;
+    dlg.innerHTML = contenuto(v);
+    dlg.querySelector('.dv-chiudi').addEventListener('click', () => dlg.close());
+    aperto = origine;
+    if (storia) {
+      history.pushState({ vino: chiave }, '', `#vino=${encodeURIComponent(chiave)}`);
+      conStoria = true;
+    }
+    document.body.classList.add('dialogo-aperto');
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    return true;
+  }
+
+  // Chiusura (X, Esc, clic fuori): toglie anche la voce #vino=... dalla cronologia
+  dlg.addEventListener('close', () => {
+    document.body.classList.remove('dialogo-aperto');
+    if (conStoria && history.state?.vino) history.back();
+    else if (location.hash.startsWith('#vino=')) history.replaceState(null, '', location.pathname + location.search);
+    conStoria = false;
+    aperto?.focus();
+  });
+  // Clic sullo sfondo scuro fuori dalla scheda
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  // Tasto "indietro": chiude la finestra
+  window.addEventListener('popstate', () => {
+    if (dlg.open && !location.hash.startsWith('#vino=')) { conStoria = false; dlg.close(); }
+  });
+
+  document.getElementById('lista-vini')?.addEventListener('click', e => {
+    const b = e.target.closest('.vino-scheda');
+    if (b) apri(b.dataset.vino, { origine: b });
+  });
+
+  // Link diretto a un vino (es. rossi.html#vino=turriga-igt)
+  const m = location.hash.match(/^#vino=(.+)$/);
+  if (m) apri(decodeURIComponent(m[1]), { storia: false });
+}
+
+/* ---------- 9. Avvio ---------- */
+document.addEventListener('DOMContentLoaded', async () => {
   const cat = document.body.dataset.categoria || '';
 
   // Compatibilità con i vecchi link del sito precedente (es. #/categoria/rosso)
@@ -250,6 +464,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderBarraCategorie(CATEGORIE[cat] ? cat : '');
   renderFooter();
-  if (CATEGORIE[cat]) renderCategoria(cat);
-  else renderHome();
+
+  const haHome = document.getElementById('griglia-categorie');
+  if (!CATEGORIE[cat] && !haHome) return;     // pagine di testo (privacy): niente dati
+
+  const dati = await caricaDati();
+  FASCE = new Map((dati.calici || []).map(c => [c.id, { ...c, prezzo: Number(c.prezzo) || 0, ordine: Number(c.ordine) || 0 }]));
+  const vini = dati.vini.map(v => ({
+    ...v,
+    nome: v.nome || '', prezzo: Number(v.prezzo) || 0, disponibile: v.disponibile !== false,
+  }));
+  if (CATEGORIE[cat]) {
+    renderCategoria(cat, vini);
+    preparaDettaglio(vini.filter(v => v.categoria === cat));
+  } else {
+    renderHome(vini);
+    renderCalici(vini);
+  }
 });

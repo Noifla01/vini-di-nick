@@ -1,0 +1,15 @@
+# Dipendenze degli script locali
+node_modules/
+
+# Chiavi segrete (service_role): MAI su GitHub
+.env
+
+# Foto elaborate da scripts/migliora-foto.js (vanno su Supabase Storage)
+img/vini-ottimizzate/
+
+# Editor
+.vscode/
+
+# Cartella generata per la pubblicazione su Cloudflare (npm run dist) e cache di wrangler
+dist/
+.wrangler/

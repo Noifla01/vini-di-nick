@@ -4,6 +4,7 @@
    lettura al tavolo con poca luce, da smartphone.
    1. Variabili   2. Base   3. Header e barra categorie   4. Home
    5. Pagina categoria   6. Card vino   7. Footer   8. Pagine testo
+   9. Non disponibili, interruttore, caricamento
    ===================================================================== */
 
 /* ---------- 1. Variabili ---------- */
@@ -78,6 +79,11 @@ svg .liquido { fill: currentColor; stroke: none; opacity: .45; }
   text-decoration: none; white-space: nowrap;
 }
 .marchio em { color: var(--oro); }
+/* Logo del ristorante in alto a destra (PNG trasparente 214×54), link al sito del locale */
+.header-logo { display: flex; align-items: center; flex: none; opacity: .9; transition: opacity .2s ease; }
+.header-logo:hover { opacity: 1; }
+.header-logo img { display: block; height: 36px; width: auto; }
+@media (max-width: 360px) { .header-logo img { height: 30px; } }
 .header-link { font-size: .9rem; color: var(--testo-muto); text-decoration: none; }
 .header-link:hover { color: var(--oro-chiaro); }
 
@@ -99,10 +105,10 @@ svg .liquido { fill: currentColor; stroke: none; opacity: .45; }
 .tab-icona svg { width: 100%; height: 100%; }
 .tab.attiva { color: var(--oro); }
 .tab.attiva span:last-child { font-weight: 500; }
-.tab-bianco.attiva { color: var(--c-bianco); }
-.tab-rosso.attiva { color: var(--c-rosso); }
+.tab-bianchi.attiva { color: var(--c-bianco); }
+.tab-rossi.attiva { color: var(--c-rosso); }
 .tab-bollicine.attiva { color: var(--c-bollicine); }
-.tab-rosato.attiva { color: var(--c-rosato); }
+.tab-rosati.attiva { color: var(--c-rosato); }
 
 @media (min-width: 768px) {
   .barra-categorie {
@@ -152,14 +158,14 @@ svg .liquido { fill: currentColor; stroke: none; opacity: .45; }
 .card-titolo { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
 .card-conteggio { font-size: .85rem; color: var(--testo-muto); }
 .card-freccia { position: absolute; top: 1rem; right: 1rem; color: var(--testo-muto); }
-.card-bianco .card-icona { color: var(--c-bianco); }
-.card-rosso .card-icona { color: var(--c-rosso); }
+.card-bianchi .card-icona { color: var(--c-bianco); }
+.card-rossi .card-icona { color: var(--c-rosso); }
 .card-bollicine .card-icona { color: var(--c-bollicine); }
-.card-rosato .card-icona { color: var(--c-rosato); }
-.card-bianco:hover { border-color: var(--c-bianco); }
-.card-rosso:hover { border-color: var(--c-rosso); }
+.card-rosati .card-icona { color: var(--c-rosato); }
+.card-bianchi:hover { border-color: var(--c-bianco); }
+.card-rossi:hover { border-color: var(--c-rosso); }
 .card-bollicine:hover { border-color: var(--c-bollicine); }
-.card-rosato:hover { border-color: var(--c-rosato); }
+.card-rosati:hover { border-color: var(--c-rosato); }
 
 @media (min-width: 768px) {
   .griglia-categorie { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
@@ -172,14 +178,48 @@ svg .liquido { fill: currentColor; stroke: none; opacity: .45; }
   color: var(--testo-muto); font-size: .95rem; text-align: center;
 }
 
+/* Vino al calice (home) */
+.al-calice { max-width: 880px; margin: 2.2rem auto 0; }
+.al-calice[hidden] { display: none; }
+.al-calice-titolo {
+  font-size: 1.4rem; text-align: center; margin: 0 0 .9rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.al-calice-titolo::before, .al-calice-titolo::after { content: ""; flex: 1; height: 1px; background: var(--bordo); }
+.fasce-calice { display: grid; gap: .6rem; grid-template-columns: 1fr; }
+@media (min-width: 576px) { .fasce-calice { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 992px) { .fasce-calice { grid-template-columns: repeat(4, 1fr); } }
+.fascia-calice {
+  background: linear-gradient(160deg, var(--nero-soft), var(--nero-card));
+  border: 1px solid var(--bordo); border-radius: 12px; padding: .65rem .85rem .6rem;
+}
+.fascia-calice header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: .75rem;
+  padding-bottom: .4rem; margin-bottom: .3rem; border-bottom: 1px solid var(--bordo);
+}
+.fascia-calice h3 { font-size: .95rem; margin: 0; }
+.fascia-prezzo { font-family: var(--serif); font-size: 1.15rem; color: var(--oro); white-space: nowrap; }
+.fascia-calice ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.fascia-calice a {
+  display: flex; align-items: center; gap: .5rem; padding: .2rem 0; min-height: 40px;
+  color: var(--testo); text-decoration: none; line-height: 1.2; font-size: .9rem;
+}
+.fascia-calice a:hover .fc-nome { color: var(--oro-chiaro); }
+.fc-cantina { display: block; color: var(--testo-muto); font-size: .76rem; }
+.punto { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--oro); }
+.punto-rossi { background: var(--c-rosso); }
+.punto-bianchi { background: var(--c-bianco); }
+.punto-bollicine { background: var(--c-bollicine); }
+.punto-rosati { background: var(--c-rosato); }
+
 /* ---------- 5. Pagina categoria ---------- */
 .intestazione { padding: 1.6rem 0 1rem; }
 .intestazione h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); margin: 0; }
 .intestazione .conteggio { color: var(--testo-muto); font-size: .95rem; }
-body[data-categoria="bianco"] .intestazione h1 { color: var(--c-bianco); }
-body[data-categoria="rosso"] .intestazione h1 { color: var(--c-rosso); }
+body[data-categoria="bianchi"] .intestazione h1 { color: var(--c-bianco); }
+body[data-categoria="rossi"] .intestazione h1 { color: var(--c-rosso); }
 body[data-categoria="bollicine"] .intestazione h1 { color: var(--c-bollicine); }
-body[data-categoria="rosato"] .intestazione h1 { color: var(--c-rosato); }
+body[data-categoria="rosati"] .intestazione h1 { color: var(--c-rosato); }
 
 .strumenti { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-bottom: .5rem; }
 @media (min-width: 576px) { .strumenti { grid-template-columns: 1fr 220px; } }
@@ -216,18 +256,16 @@ body[data-categoria="rosato"] .intestazione h1 { color: var(--c-rosato); }
 .nessun-risultato { text-align: center; color: var(--testo-muto); padding: 2.5rem 0; }
 
 /* ---------- 6. Card vino ---------- */
-.vino details {
-  background: var(--nero-card);
-  border: 1px solid var(--bordo); border-radius: var(--raggio);
-  overflow: hidden;
-}
-.vino details[open] { border-color: rgba(212, 178, 106, .5); }
-.vino summary {
+.vino-scheda {
+  width: 100%; text-align: left; font: inherit; color: inherit;
   display: grid; grid-template-columns: 64px 1fr auto; gap: .85rem; align-items: center;
   padding: .7rem .85rem .7rem .7rem;
-  cursor: pointer; list-style: none;
+  background: var(--nero-card);
+  border: 1px solid var(--bordo); border-radius: var(--raggio);
+  cursor: pointer; transition: border-color .2s ease, transform .2s ease;
 }
-.vino summary::-webkit-details-marker { display: none; }
+.vino-scheda:hover { border-color: rgba(212, 178, 106, .55); }
+.vino-scheda:active { transform: scale(.99); }
 
 .vino-foto {
   width: 64px; height: 86px; border-radius: 10px; overflow: hidden;
@@ -256,17 +294,13 @@ body[data-categoria="rosato"] .intestazione h1 { color: var(--c-rosato); }
   font-weight: 500; font-size: 1.05rem; color: var(--testo); white-space: nowrap;
 }
 .vino-prezzo small { font-weight: 400; font-size: .78rem; color: var(--testo-muto); }
-.vino-apri { color: var(--testo-muto); font-size: .9rem; transition: transform .2s ease; margin-top: .2rem; }
-details[open] .vino-apri { transform: rotate(180deg); }
-
-.vino-dettagli {
-  padding: 0 1rem 1rem calc(64px + .7rem + .85rem);
-  color: var(--testo-muto); font-size: .95rem;
+.vino-prezzo .vino-calice { color: var(--oro-chiaro); font-size: .76rem; letter-spacing: .02em; }
+.vino-apri {
+  display: inline-flex; align-items: center; gap: .2rem; margin-top: .2rem;
+  color: var(--oro); font-size: .78rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase;
 }
-.vino-dettagli p { margin: 0 0 .45rem; }
-.vino-dettagli strong { color: var(--testo); font-weight: 500; }
-.vino-regione { font-size: .85rem; }
-@media (max-width: 400px) { .vino-dettagli { padding-left: 1rem; } }
+.vino-apri i { font-size: .7rem; transition: transform .2s ease; }
+.vino-scheda:hover .vino-apri i { transform: translateX(2px); }
 
 /* ---------- 7. Footer ---------- */
 .footer {
@@ -301,6 +335,10 @@ details[open] .vino-apri { transform: rotate(180deg); }
   .footer-legale { flex-direction: row; justify-content: space-between; text-align: left; }
 }
 
+/* Link all'area personale (pannello di gestione) */
+.link-area { color: var(--testo-muto) !important; text-decoration: none; }
+.link-area:hover { color: var(--oro-chiaro) !important; }
+
 /* Firma Noifla */
 .credit-link { display: inline-flex; align-items: center; gap: .5rem; color: #8b8377 !important; transition: color .2s ease; }
 .credit-icon { flex-shrink: 0; }
@@ -318,6 +356,111 @@ details[open] .vino-apri { transform: rotate(180deg); }
 .testo-legale strong { color: var(--testo); font-weight: 500; }
 .todo { background: rgba(250, 204, 21, .2); color: #fde68a; padding: 0 .3rem; border-radius: 4px; }
 
+/* ---------- 9. Stato "non disponibile", interruttore, caricamento ---------- */
+.vino.non-disponibile .vino-scheda { opacity: .55; filter: grayscale(.45); }
+.vino.non-disponibile .vino-scheda:hover, .vino.non-disponibile .vino-scheda:focus-visible { opacity: .85; }
+.vino.non-disponibile .vino-prezzo { text-decoration: line-through; text-decoration-color: rgba(244, 239, 230, .45); }
+.badge-nd { color: #f0b5a0; border-style: dashed !important; }
+
+.interruttore-nd {
+  display: flex; align-items: center; gap: .6rem; justify-content: center;
+  min-height: 44px; margin: .2rem 0 .4rem; padding-left: 0;
+  color: var(--testo-muto); font-size: .95rem;
+}
+.interruttore-nd[hidden] { display: none; }
+.interruttore-nd .form-check-input {
+  float: none; margin: 0; width: 2.6em; height: 1.4em; cursor: pointer;
+  background-color: var(--nero-soft); border-color: var(--bordo);
+}
+.interruttore-nd .form-check-input:checked { background-color: var(--oro); border-color: var(--oro); }
+.interruttore-nd .form-check-input:focus { box-shadow: 0 0 0 3px rgba(212, 178, 106, .25); border-color: var(--oro); }
+.interruttore-nd label { cursor: pointer; }
+
+.caricamento { text-align: center; color: var(--testo-muto); padding: 2.5rem 0; animation: pulsa 1.4s ease-in-out infinite; }
+.griglia-categorie[aria-busy="true"] { min-height: 320px; }
+@keyframes pulsa { 50% { opacity: .45; } }
+
+/* ---------- 10. Finestra di dettaglio del vino ---------- */
+body.dialogo-aperto { overflow: hidden; }
+.dialogo-vino {
+  width: min(920px, calc(100% - 1rem)); max-height: calc(100dvh - 1rem);
+  padding: 0; border: 1px solid rgba(212, 178, 106, .45); border-radius: 18px;
+  background: var(--nero-card); color: var(--testo);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+  overscroll-behavior: contain;
+}
+.dialogo-vino::backdrop { background: rgba(6, 5, 4, .78); backdrop-filter: blur(3px); }
+.dialogo-vino[open] { animation: dv-entra .25s ease-out; }
+@keyframes dv-entra { from { opacity: 0; transform: translateY(18px); } }
+
+.dv-scheda { position: relative; display: grid; grid-template-columns: 1fr; }
+.dv-chiudi {
+  position: sticky; top: .6rem; justify-self: end; z-index: 2;
+  margin: .6rem .6rem -3.35rem 0; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(14, 12, 11, .82); color: var(--testo);
+  border: 1px solid var(--bordo); cursor: pointer; font-size: 1rem;
+}
+.dv-chiudi:hover { border-color: var(--oro); color: var(--oro); }
+
+.dv-foto {
+  background: radial-gradient(ellipse at 50% 40%, #2a221b, #120f0d 70%);
+  display: grid; place-items: center; padding: 1.25rem 1rem .5rem;
+}
+.dv-foto img { width: auto; max-width: 70%; max-height: 46vh; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
+.dv-foto .foto-vuota { width: 140px; height: 186px; }
+
+.dv-testo { padding: 1.1rem 1.25rem 1.5rem; }
+.dv-sopra { margin: 0 0 .35rem; color: var(--oro); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.dv-nome { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.15; margin: 0; }
+.dv-cantina { color: var(--oro-chiaro); font-size: 1.05rem; margin: .25rem 0 0; }
+.dv-badge { margin-top: .7rem; }
+.dv-prezzo { font-size: 1.35rem; font-weight: 500; margin: .9rem 0 0; }
+.dv-prezzo span { font-size: .85rem; font-weight: 400; color: var(--testo-muto); }
+.dv-calice {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin: .45rem 0 0;
+  color: var(--testo); font-size: .98rem;
+}
+.dv-calice strong { color: var(--oro); font-weight: 500; font-size: 1.1rem; }
+.dv-calice span:last-child { color: var(--testo-muto); font-size: .88rem; }
+.dv-calice-icona { width: 22px; height: 22px; color: var(--oro); display: inline-flex; }
+.dv-calice-icona svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dv-calice-icona .liquido { fill: currentColor; stroke: none; opacity: .5; }
+.dv-scheda.non-disponibile .dv-prezzo { text-decoration: line-through; text-decoration-color: rgba(244, 239, 230, .45); }
+
+.dv-descrizione { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--bordo); }
+.dv-descrizione p { color: #ddd4c6; font-size: 1.02rem; line-height: 1.7; margin: 0 0 .9rem; }
+.dv-descrizione p:first-child::first-letter {
+  font-family: var(--serif); float: left; font-size: 3.1rem; line-height: .9; padding: .25rem .45rem 0 0; color: var(--oro);
+}
+
+.dv-titoletto {
+  font-size: 1.05rem; color: var(--oro-chiaro); margin: 1.4rem 0 .6rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.dv-titoletto::after { content: ""; flex: 1; height: 1px; background: var(--bordo); }
+.dv-tecnica { margin: 0; display: grid; gap: .1rem; }
+.dv-tecnica > div {
+  display: grid; grid-template-columns: minmax(7.5rem, 38%) 1fr; gap: .75rem;
+  padding: .5rem 0; border-bottom: 1px dashed rgba(212, 178, 106, .15);
+}
+.dv-tecnica dt { color: var(--testo-muto); font-weight: 400; font-size: .88rem; }
+.dv-tecnica dd { margin: 0; font-size: .95rem; }
+.dv-nota { margin: 1rem 0 0; font-size: .8rem; color: var(--testo-muto); font-style: italic; }
+
+.dv-rossi .dv-sopra { color: var(--c-rosso); }
+.dv-bianchi .dv-sopra { color: var(--c-bianco); }
+.dv-bollicine .dv-sopra { color: var(--c-bollicine); }
+.dv-rosati .dv-sopra { color: var(--c-rosato); }
+
+@media (min-width: 768px) {
+  .dv-scheda { grid-template-columns: 38% 1fr; }
+  .dv-chiudi { position: absolute; top: .8rem; right: .8rem; margin: 0; }
+  .dv-foto { position: sticky; top: 0; align-self: start; min-height: 100%; padding: 2rem 1.25rem; }
+  .dv-foto img { max-width: 100%; max-height: 70vh; }
+  .dv-testo { padding: 2rem 2rem 2rem 1.75rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

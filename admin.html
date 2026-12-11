@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- Il sito si è spostato su Cloudflare Pages: i vecchi link e i QR code di GitHub Pages portano qui -->
+  <script>if (location.hostname.endsWith('github.io')) location.replace('https://vini-di-nick.pages.dev' + location.pathname.replace(/^\/[^/]+/, '') + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gestione carta · I Vini di Nick</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e0c0b">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
+  <link href="css/admin.css?v=7" rel="stylesheet">
+</head>
+<body class="admin">
+  <a class="skip-link visually-hidden-focusable" href="#contenuto">Vai al contenuto</a>
+
+  <header class="header">
+    <div class="container">
+      <div class="admin-marchio">
+        <a href="index.html" class="admin-logo" aria-label="Vai alla carta dei vini pubblica" title="Vai alla carta dei vini">
+          <img src="img/favicon.svg" alt="" width="36" height="36">
+        </a>
+        <span class="admin-separatore" aria-hidden="true"></span>
+        <span class="admin-titolo">I Vini <em>di Nick</em> <small>Gestionale</small></span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" id="btn-logout" class="btn btn-sm btn-oro-outline" hidden>
+          <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Esci
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="container">
+
+    <!-- Avvio: controllo sessione -->
+    <section id="vista-avvio" class="admin-avvio">
+      <p class="caricamento">Un attimo…</p>
+    </section>
+
+    <!-- ============ LOGIN ============ -->
+    <section id="vista-login" class="login" hidden aria-labelledby="titolo-login">
+      <h1 id="titolo-login">Accesso <em>gestione</em></h1>
+      <p class="login-sotto">Area riservata al personale de Le Tradizioni di Nick.</p>
+      <div id="avviso-config" class="avviso avviso-errore" hidden>
+        Supabase non è configurato: compila <code>js/supabase-config.js</code> (vedi GUIDA-SUPABASE.md).
+      </div>
+      <form id="form-login" novalidate>
+        <div class="mb-3">
+          <label for="login-email" class="form-label">Email</label>
+          <input type="email" id="login-email" class="form-control" autocomplete="username" inputmode="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="login-password" class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" id="login-password" class="form-control" autocomplete="current-password" required>
+            <button type="button" class="btn btn-campo" id="mostra-password" aria-label="Mostra password" aria-pressed="false">
+              <i class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <p id="errore-login" class="testo-errore" role="alert" hidden></p>
+        <button type="submit" class="btn btn-oro w-100" id="btn-login">Entra</button>
+      </form>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="vista-dashboard" hidden aria-labelledby="titolo-dashboard">
+      <div class="dash-testa">
+        <div>
+          <h1 id="titolo-dashboard">La carta</h1>
+          <p class="conteggio mb-0" id="dash-conteggio" aria-live="polite"></p>
+        </div>
+        <div class="dash-azioni">
+          <button type="button" class="btn btn-campo" id="btn-calici">
+            <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>Prezzi al calice
+          </button>
+          <button type="button" class="btn btn-oro" id="btn-aggiungi">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Aggiungi vino
+          </button>
+        </div>
+      </div>
+
+      <div class="strumenti strumenti-admin" role="search">
+        <label class="campo mb-0">
+          <span class="visually-hidden">Cerca un vino</span>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" id="admin-cerca" placeholder="Cerca nome, cantina, regione…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <label class="mb-0">
+          <span class="visually-hidden">Disponibilità</span>
+          <select id="admin-disp">
+            <option value="">Tutti gli stati</option>
+            <option value="si">Solo disponibili</option>
+            <option value="no">Solo non disponibili</option>
+            <option value="calice">Solo al calice</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filtri-categoria" role="group" aria-label="Filtra per categoria" id="admin-categorie">
+        <button type="button" class="chip attiva" data-cat="" aria-pressed="true">Tutti</button>
+        <button type="button" class="chip" data-cat="rossi" aria-pressed="false">Rossi</button>
+        <button type="button" class="chip" data-cat="bianchi" aria-pressed="false">Bianchi</button>
+        <button type="button" class="chip" data-cat="bollicine" aria-pressed="false">Bollicine</button>
+        <button type="button" class="chip" data-cat="rosati" aria-pressed="false">Rosati</button>
+      </div>
+
+      <ul id="admin-lista" class="admin-lista" aria-busy="true"></ul>
+      <p id="admin-vuoto" class="nessun-risultato" hidden>Nessun vino con questi filtri.</p>
+    </section>
+  </main>
+
+  <!-- ============ MODALE: AGGIUNGI / MODIFICA ============ -->
+  <div class="modal fade" id="modale-vino" tabindex="-1" aria-labelledby="modale-vino-titolo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-sm-down modal-lg">
+      <form class="modal-content" id="form-vino" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="modale-vino-titolo">Nuovo vino</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-griglia">
+            <!-- Foto -->
+            <div class="foto-campo">
+              <div class="foto-anteprima" id="foto-anteprima" aria-live="polite"></div>
+              <label class="btn btn-oro-outline w-100 mt-2" for="vino-foto">
+                <i class="bi bi-camera me-1" aria-hidden="true"></i><span id="foto-etichetta">Carica foto</span>
+              </label>
+              <input type="file" id="vino-foto" accept="image/*" class="visually-hidden">
+              <button type="button" class="btn btn-link btn-sm w-100 testo-muto" id="foto-rimuovi" hidden>Rimuovi foto</button>
+              <p class="form-text">Verticale 3:4. Viene ridimensionata a 480×640 prima del caricamento.</p>
+            </div>
+
+            <!-- Campi -->
+            <div class="campi">
+              <div class="mb-3">
+                <label for="vino-nome" class="form-label">Nome <span aria-hidden="true">*</span></label>
+                <input type="text" id="vino-nome" class="form-control" required maxlength="120">
+                <div class="invalid-feedback">Scrivi il nome del vino.</div>
+              </div>
+              <div class="mb-3">
+                <label for="vino-cantina" class="form-label">Cantina / produttore</label>
+                <input type="text" id="vino-cantina" class="form-control" maxlength="120">
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label for="vino-categoria" class="form-label">Categoria <span aria-hidden="true">*</span></label>
+                  <select id="vino-categoria" class="form-select" required>
+                    <option value="rossi">Rossi</option>
+                    <option value="bianchi">Bianchi</option>
+                    <option value="bollicine">Bollicine</option>
+                    <option value="rosati">Rosati</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="vino-prezzo" class="form-label">Prezzo (€) <span aria-hidden="true">*</span></label>
+                  <input type="text" id="vino-prezzo" class="form-control" inputmode="decimal" placeholder="es. 24,50" autocomplete="off" required>
+                  <div class="invalid-feedback">Inserisci un prezzo valido.</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="vino-calice" class="form-label">Al calice</label>
+                <select id="vino-calice" class="form-select" aria-describedby="aiuto-calice">
+                  <option value="">Non servito al calice</option>
+                </select>
+                <div id="aiuto-calice" class="form-text">Nomi e prezzi delle fasce si cambiano da «Prezzi al calice».</div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-7">
+                  <label for="vino-regione" class="form-label">Regione</label>
+                  <input type="text" id="vino-regione" class="form-control" list="elenco-regioni" maxlength="80" autocomplete="off">
+                  <datalist id="elenco-regioni"></datalist>
+                </div>
+                <div class="col-5">
+                  <label for="vino-annata" class="form-label">Annata</label>
+                  <input type="text" id="vino-annata" class="form-control" inputmode="numeric" maxlength="12" placeholder="es. 2021">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="vino-vitigni" class="form-label">Vitigni</label>
+                <input type="text" id="vino-vitigni" class="form-control" maxlength="160" placeholder="es. Sangiovese">
+              </div>
+              <div class="mb-3">
+                <label for="vino-descrizione" class="form-label">Descrizione breve</label>
+                <textarea id="vino-descrizione" class="form-control" rows="2" maxlength="600"
+                          aria-describedby="aiuto-descrizione"></textarea>
+                <div id="aiuto-descrizione" class="form-text">Una o due righe. Compare nella scheda solo se la descrizione completa è vuota.</div>
+              </div>
+
+              <fieldset class="mb-3 scheda-completa">
+                <legend class="form-label">Scheda completa <small>(finestra del vino sul sito)</small></legend>
+                <div class="mb-3">
+                  <label for="vino-scheda" class="form-label">Descrizione completa</label>
+                  <textarea id="vino-scheda" class="form-control" rows="8" maxlength="4000"
+                            aria-describedby="aiuto-scheda"></textarea>
+                  <div id="aiuto-scheda" class="form-text">Lascia una riga vuota per andare a capo con un nuovo paragrafo.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="vino-denominazione" class="form-label">Denominazione</label>
+                  <input type="text" id="vino-denominazione" class="form-control" maxlength="160" placeholder="es. Romagna DOC Sangiovese Superiore">
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label for="vino-gradazione" class="form-label">Gradazione</label>
+                    <input type="text" id="vino-gradazione" class="form-control" maxlength="20" placeholder="es. 13,5% vol">
+                  </div>
+                  <div class="col-6">
+                    <label for="vino-temperatura" class="form-label">Servire a</label>
+                    <input type="text" id="vino-temperatura" class="form-control" maxlength="30" placeholder="es. 16–18 °C">
+                  </div>
+                </div>
+                <div>
+                  <label for="vino-affinamento" class="form-label">Vinificazione e affinamento</label>
+                  <textarea id="vino-affinamento" class="form-control" rows="2" maxlength="300" placeholder="es. 12 mesi in barrique, poi in bottiglia"></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset class="mb-3">
+                <legend class="form-label">Badge</legend>
+                <div class="badge-scelte">
+                  <label class="form-check"><input class="form-check-input" type="checkbox" id="vino-badge_casa"> <span class="badge-vino badge-casa">I Vini di Nick</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" id="vino-badge_bio"> <span class="badge-vino badge-bio">Biologico</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" id="vino-badge_novita"> <span class="badge-vino badge-novita">Novità</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" id="vino-badge_consigliato"> <span class="badge-vino badge-consigliato">Consigliato</span></label>
+                </div>
+              </fieldset>
+
+              <div class="form-check form-switch interruttore">
+                <input class="form-check-input" type="checkbox" role="switch" id="vino-disponibile" checked>
+                <label class="form-check-label" for="vino-disponibile">Disponibile</label>
+              </div>
+            </div>
+          </div>
+          <p id="errore-vino" class="testo-errore mt-3 mb-0" role="alert" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-campo" data-bs-dismiss="modal">Annulla</button>
+          <button type="submit" class="btn btn-oro" id="btn-salva">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODALE: PREZZI AL CALICE ============ -->
+  <div class="modal fade" id="modale-calici" tabindex="-1" aria-labelledby="modale-calici-titolo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modale-calici-titolo">Prezzi al calice</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">
+          <p class="testo-muto small">Cambia nome o prezzo e premi <strong>Salva</strong>. Per decidere quali vini si servono
+            al calice apri il vino con «Modifica» e scegli la fascia.</p>
+          <ul id="lista-calici" class="lista-calici"></ul>
+          <form id="form-nuovo-calice" class="nuovo-calice" novalidate>
+            <h3 class="h6 mb-2">Nuova fascia</h3>
+            <div class="riga-calice">
+              <label class="visually-hidden" for="nuovo-calice-nome">Nome della fascia</label>
+              <input type="text" id="nuovo-calice-nome" class="form-control" maxlength="60" placeholder="es. Calice dolce">
+              <label class="visually-hidden" for="nuovo-calice-prezzo">Prezzo in euro</label>
+              <input type="text" id="nuovo-calice-prezzo" class="form-control campo-prezzo" inputmode="decimal" placeholder="€">
+              <button type="submit" class="btn btn-oro"><i class="bi bi-plus-lg" aria-hidden="true"></i><span class="visually-hidden">Aggiungi fascia</span></button>
+            </div>
+          </form>
+          <p id="errore-calici" class="testo-errore mt-2 mb-0" role="alert" hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODALE: CONFERMA ELIMINAZIONE ============ -->
+  <div class="modal fade" id="modale-elimina" tabindex="-1" aria-labelledby="modale-elimina-titolo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modale-elimina-titolo">Eliminare il vino?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong id="elimina-nome"></strong> verrà tolto definitivamente dalla carta, insieme alla sua foto.</p>
+          <p class="testo-muto small mb-0">Se il vino è solo finito, è meglio usare l'interruttore «Disponibile»: potrai rimetterlo con un tocco.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-campo" data-bs-dismiss="modal">Annulla</button>
+          <button type="button" class="btn btn-danger" id="btn-conferma-elimina">
+            <i class="bi bi-trash me-1" aria-hidden="true"></i>Elimina
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messaggi brevi -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="toast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2600">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-testo"></div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Chiudi"></button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="text-center p-3">Per gestire la carta attiva JavaScript nel browser.</p></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-config.js?v=7"></script>
+  <script type="module" src="js/admin.js?v=8"></script>
+</body>
+</html>
