@@ -15,7 +15,8 @@
     "migra:sql": "node scripts/migra-vini.js --solo-sql",
     "foto:calice": "node scripts/aggiungi-calice.js",
     "dist": "node scripts/prepara-pubblicazione.js",
-    "pubblica": "node scripts/prepara-pubblicazione.js && wrangler pages deploy dist --project-name vini-di-nick --branch main --commit-dirty=true"
+    "pubblica": "node scripts/prepara-pubblicazione.js && wrangler pages deploy dist --project-name vini-di-nick --branch main --commit-dirty=true",
+    "migra:cloud": "node scripts/migra-vini.js --cloud"
   },
   "engines": {
     "node": ">=20.12"

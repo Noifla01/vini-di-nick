@@ -31,8 +31,8 @@
   };
 
   const CLOUD = {
-    url: '',      // ← SUPABASE_URL: incolla qui il Project URL, tra gli apici
-    anonKey: '',  // ← SUPABASE_ANON_KEY: incolla qui la chiave anon / publishable
+    url: 'https://wmnchakwqaivvizezmlp.supabase.co',  // progetto vini-di-nick (UE, Francoforte)
+    anonKey: 'sb_publishable_6vT-8z-OTC2bobNtFnhH8Q_H1SWdVA5',  // chiave pubblica (publishable): può stare nel sito
   };
 
   window.SUPABASE_CONFIG = { ...(SVILUPPO_LOCALE ? LOCALE : CLOUD), bucket: 'vini-img', locale: SVILUPPO_LOCALE };

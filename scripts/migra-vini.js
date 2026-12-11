@@ -124,8 +124,11 @@ async function esiste(p) { try { await access(p); return true; } catch { return 
 async function caricaSuSupabase(righe, calici) {
   const fileEnv = path.join(RADICE, '.env');
   if (await esiste(fileEnv)) process.loadEnvFile(fileEnv);
-  const url = process.env.SUPABASE_URL;
-  const chiave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // --cloud → progetto Supabase online (SUPABASE_URL_CLOUD / SUPABASE_SECRET_KEY_CLOUD in .env)
+  const cloud = process.argv.includes('--cloud');
+  const url = cloud ? process.env.SUPABASE_URL_CLOUD : process.env.SUPABASE_URL;
+  const chiave = cloud ? process.env.SUPABASE_SECRET_KEY_CLOUD : process.env.SUPABASE_SERVICE_ROLE_KEY;
+  console.log(`→ Destinazione: ${cloud ? 'Supabase cloud' : 'Supabase locale'} (${url})`);
   if (!url || !chiave) {
     console.error('✗ Mancano SUPABASE_URL e/o SUPABASE_SERVICE_ROLE_KEY.\n' +
       '  Copia .env.example in .env e compilalo (vedi GUIDA-SUPABASE.md),\n' +
