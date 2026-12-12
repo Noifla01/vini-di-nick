@@ -142,8 +142,8 @@ async function viniDaBackup() {
       };
     });
   };
-  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=8');
-  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=7');
+  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=9');
+  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=8');
   return converti();
 }
 
@@ -161,6 +161,9 @@ async function caricaDati() {
 
 // Fasce al calice per id (riempita all'avvio)
 let FASCE = new Map();
+// Vino servito solo al calice: prezzo bottiglia 0 e una fascia al calice assegnata
+const soloCalice = v => Number(v.prezzo) === 0 && FASCE.has(v.calice);
+
 const prezzoCalice = n => '€ ' + Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2, minimumFractionDigits: Number(n) % 1 ? 2 : 0 });
 
 /* ---------- 5. Parti comuni ---------- */
@@ -302,8 +305,9 @@ function cardVino(v) {
           ${badge ? `<span class="vino-badge">${badge}</span>` : ''}
         </span>
         <span class="vino-prezzo">
-          ${euro(v.prezzo)}
-          ${FASCE.has(v.calice) ? `<small class="vino-calice">calice ${prezzoCalice(FASCE.get(v.calice).prezzo)}</small>` : ''}
+          ${soloCalice(v)
+            ? `${prezzoCalice(FASCE.get(v.calice).prezzo)}<small class="vino-calice">solo al calice</small>`
+            : `${euro(v.prezzo)}${FASCE.has(v.calice) ? `<small class="vino-calice">calice ${prezzoCalice(FASCE.get(v.calice).prezzo)}</small>` : ''}`}
           <span class="vino-apri"><span>Scheda</span><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
         </span>
       </button>
@@ -405,8 +409,8 @@ function preparaDettaglio(vini) {
           <h2 id="dv-nome" class="dv-nome">${esc(v.nome)}</h2>
           <p class="dv-cantina">${esc(v.cantina)}</p>
           ${badge ? `<div class="vino-badge dv-badge">${badge}</div>` : ''}
-          <p class="dv-prezzo">${euro(v.prezzo)} <span>a bottiglia</span></p>
-          ${FASCE.has(v.calice) ? `<p class="dv-calice"><span class="dv-calice-icona" aria-hidden="true">${iconaCalice(v.categoria === 'bollicine' ? 'flute' : 'calice')}</span> Anche al calice: <strong>${prezzoCalice(FASCE.get(v.calice).prezzo)}</strong> <span>· ${esc(FASCE.get(v.calice).nome)}</span></p>` : ''}
+          ${soloCalice(v) ? '' : `<p class="dv-prezzo">${euro(v.prezzo)} <span>a bottiglia</span></p>`}
+          ${FASCE.has(v.calice) ? `<p class="dv-calice"><span class="dv-calice-icona" aria-hidden="true">${iconaCalice(v.categoria === 'bollicine' ? 'flute' : 'calice')}</span> ${soloCalice(v) ? 'Solo al calice' : 'Anche al calice'}: <strong>${prezzoCalice(FASCE.get(v.calice).prezzo)}</strong> <span>· ${esc(FASCE.get(v.calice).nome)}</span></p>` : ''}
           ${paragrafi ? `<div class="dv-descrizione">${paragrafi}</div>` : ''}
           ${tecnica ? `<h3 class="dv-titoletto">Scheda tecnica</h3><dl class="dv-tecnica">${tecnica}</dl>` : ''}
           <p class="dv-nota">Annata, gradazione e affinamento possono variare: per dettagli chiedi al personale.</p>

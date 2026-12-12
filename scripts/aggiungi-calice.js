@@ -294,7 +294,7 @@ const CALICI_VERI = {
   'pinot-bianco.webp': CALICE_BIANCO,      // foto del Pinot Grigio Colli Orientali
   'scambio-casa.webp': CALICE_BIANCO,
   'rambela-casa.webp': CALICE_BIANCO,
-  'follador.webp': FLUTE,                  // Valbon Prosecco
+  'itinera-prosecco.webp': FLUTE,          // Itinera Prima Classe Prosecco
 };
 
 async function caliceVero(out, WS, HS, cfg, yBase) {

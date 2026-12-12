@@ -381,7 +381,6 @@ const VINI = [
   },
   {
     id: "valbon-prosecco-doc-treviso-brut",
-    calice: "prosecco",
     categoria: "bollicine",
     nome: "Valbon Prosecco DOC Treviso Brut",
     cantina: "Follador",
@@ -391,7 +390,23 @@ const VINI = [
     prezzo: 22.0,
     prezzoCalice: null,
     descrizione: "Prosecco Brut perlage fine, profumo di mela verde e fiori bianchi.",
-    immagine: "img/vini-calice/follador.webp",
+    immagine: "img/vini/follador.webp",
+    badge: [],
+    disponibile: true
+  },
+  {
+    id: "itinera-prima-classe-prosecco-doc-brut",
+    calice: "prosecco",
+    categoria: "bollicine",
+    nome: "Prima Classe Prosecco DOC Brut",
+    cantina: "Itinera",
+    regione: "Veneto",
+    vitigni: "Glera",
+    annata: "",
+    prezzo: 0, // 0 = servito solo al calice
+    prezzoCalice: null,
+    descrizione: "Prosecco Brut fresco e asciutto, profumi di mela, pera e fiori bianchi.",
+    immagine: "img/vini-calice/itinera-prosecco.webp",
     badge: [],
     disponibile: true
   },

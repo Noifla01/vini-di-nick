@@ -268,7 +268,7 @@ function cardAdmin(v) {
           ${fascia(v.calice) ? `<span class="admin-cat admin-calice" title="${esc(fascia(v.calice).nome)}">Calice ${prezzoCalice(fascia(v.calice).prezzo)}</span>` : ''}
         </span>
       </span>
-      <span class="admin-prezzo">${euro(v.prezzo)}</span>
+      <span class="admin-prezzo">${Number(v.prezzo) === 0 && fascia(v.calice) ? 'Solo calice' : euro(v.prezzo)}</span>
       <span class="admin-azioni">
         <span class="form-check form-switch interruttore mb-0">
           <input class="form-check-input" type="checkbox" role="switch" id="disp-${esc(v.id)}"

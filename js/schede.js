@@ -204,6 +204,12 @@ const SCHEDE = {
     scheda: "Follador è una delle famiglie storiche del Prosecco: il loro nome è legato alla produzione di bollicine nella zona già dalla fine del Settecento. Valbon è il loro Prosecco DOC Treviso, 100% Glera.\n\nLa seconda fermentazione avviene in autoclave, per conservare i profumi freschi dell’uva. Nel bicchiere è giallo paglierino con perlage fine; al naso mela verde, pera e fiori di campo; in bocca è secco, fresco e leggero. Perfetto come aperitivo, con antipasti e piatti di pesce.",
   },
 
+  "itinera-prima-classe-prosecco-doc-brut": {
+    denominazione: "Prosecco DOC Brut",
+    temperatura: "6–8 °C",
+    scheda: "Prima Classe è la linea di Itinera pensata come un viaggio tra le tradizioni del vino italiano, con etichette di territori diversi. Questo è il suo Prosecco DOC nella versione Brut, da uve Glera.\n\nNel bicchiere è giallo paglierino con bollicine vivaci; al naso mela, pera e fiori bianchi; in bocca è asciutto e fresco, con un sorso leggero che pulisce il palato. È il Prosecco che serviamo al calice: ideale come aperitivo, con stuzzichini, crostini e fritture.",
+  },
+
   "prosecco-doc-treviso-brut-magnum-1-5lt": {
     denominazione: "Prosecco DOC Treviso Brut",
     gradazione: "11,5% vol",
