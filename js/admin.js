@@ -22,7 +22,7 @@ const supabase = CONFIGURATO ? createClient(cfg.url, cfg.anonKey) : null;
 const CATEGORIE = { rossi: 'Rossi', bianchi: 'Bianchi', bollicine: 'Bollicine', rosati: 'Rosati' };
 const ORDINE_CAT = Object.keys(CATEGORIE);
 const BADGE = ['badge_casa', 'badge_bio', 'badge_novita', 'badge_consigliato'];
-const FOTO_L = 480, FOTO_A = 640;
+const FOTO_L = 960, FOTO_A = 1280;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
@@ -362,7 +362,7 @@ $('admin-lista').addEventListener('change', async e => {
 });
 
 /* ---------- 4. Foto ---------- */
-// Ridimensiona e ritaglia a 3:4 (480×640) e comprime in WebP (JPEG se il browser non sa fare WebP)
+// Ridimensiona e ritaglia a 3:4 (960×1280) e comprime in WebP (JPEG se il browser non sa fare WebP)
 async function comprimiFoto(file) {
   let sorgente;
   try {

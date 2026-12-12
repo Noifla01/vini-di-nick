@@ -30,7 +30,8 @@ const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SORGENTE = existsSync(path.join(RADICE, 'img', 'vini-ottimizzate'))
   ? path.join(RADICE, 'img', 'vini-ottimizzate') : path.join(RADICE, 'img', 'vini');
 const USCITA = path.join(RADICE, 'img', 'vini-calice');
-const W = 480, H = 640;
+const W = 480, H = 640;                 // spazio delle coordinate (posizioni e misure dei calici)
+const USCITA_L = 960, USCITA_A = 1280;  // dimensione delle foto finali
 
 // Vini frizzanti fuori dalla categoria bollicine (id di js/vini.js)
 const FRIZZANTI = new Set(['nero-di-lambrusco-emilia-igt', 'rambela-famoso-frizzante']);
@@ -425,15 +426,15 @@ async function main() {
     // Calice in primo piano a destra; base più in basso della bottiglia (prospettiva)
     const posa = { x: 286, yBase: 612, altezza: tipo.forma === 'flute' ? 330 : 300 };
     const WS = W * SS, HS = H * SS;
-    const grande = sharp(path.join(SORGENTE, nome)).resize(W, H, { fit: 'cover' });
-    const foto = await grande.clone().resize(WS, HS, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
-    const sfocata = await grande.clone().resize(WS, HS).removeAlpha().blur(4 * SS).raw().toBuffer();
+    const grande = sharp(path.join(SORGENTE, nome));   // foto in alta risoluzione: niente riduzione intermedia
+    const foto = await grande.clone().resize(WS, HS, { fit: 'cover', kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+    const sfocata = await grande.clone().resize(WS, HS, { fit: 'cover' }).removeAlpha().blur(4 * SS).raw().toBuffer();
     const out = Float32Array.from(foto);
     if (CALICI_VERI[nome]) await caliceVero(out, WS, HS, CALICI_VERI[nome], posa.yBase);
     else disegnaCalice(out, foto, sfocata, WS, HS, tipo, posa, 1000 + i * 37);
     await sharp(Buffer.from(Uint8ClampedArray.from(out)), { raw: { width: WS, height: HS, channels: 3 } })
-      .resize(W, H, { kernel: 'lanczos3' })
-      .webp({ quality: 86 })
+      .resize(USCITA_L, USCITA_A, { kernel: 'lanczos3' })
+      .webp({ quality: 84, effort: 6 })
       .toFile(path.join(USCITA, nome));
     n++;
     console.log(`  ✓ ${nome}  (${CALICI_VERI[nome] ? 'calice vero, foto' : tipo.forma}${tipo.bollicine ? ', bollicine' : ''})`);

@@ -2,7 +2,8 @@
    MIGLIORA FOTO – I Vini di Nick
    Elabora tutte le foto di img/vini/ e le salva in img/vini-ottimizzate/
    pronte per Supabase Storage:
-     • formato uniforme 480×640 (3:4) WebP
+     • formato uniforme 960×1280 (3:4) WebP: nitide anche sugli schermi dei telefoni
+       (gli originali in img/vini/ sono stati ingranditi 4× con Real-ESRGAN e ridotti a 960×1280)
      • luminosità e contrasto leggermente aumentati
      • nitidezza leggera
      • metadati rimossi (EXIF, GPS, profili inutili)
@@ -19,9 +20,9 @@ const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGINE = path.join(RADICE, 'img', 'vini');
 const DESTINAZIONE = path.join(RADICE, 'img', 'vini-ottimizzate');
 
-const LARGHEZZA = 480;
-const ALTEZZA = 640;
-const QUALITA = 84;
+const LARGHEZZA = 960;
+const ALTEZZA = 1280;
+const QUALITA = 82;
 const ESTENSIONI = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.tif', '.tiff']);
 
 // Contrasto: y = a·x + b, con b che mantiene fisso il grigio medio (128)
@@ -36,7 +37,7 @@ async function elabora(file) {
     .resize(LARGHEZZA, ALTEZZA, { fit: 'cover', position: 'centre' })
     .modulate({ brightness: 1.03, saturation: 1.04 })
     .linear(CONTRASTO, 128 * (1 - CONTRASTO))
-    .sharpen({ sigma: 0.7, m1: 0.6, m2: 1.6 })
+    .sharpen({ sigma: 0.5, m1: 0.3, m2: 0.8 })   // leggera: gli originali sono già nitidi
     .toColourspace('srgb')
     .webp({ quality: QUALITA, effort: 6, smartSubsample: true })
     .toFile(uscita);                            // senza .withMetadata(): metadati rimossi
