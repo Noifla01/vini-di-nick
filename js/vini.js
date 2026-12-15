@@ -441,6 +441,21 @@ const VINI = [
     disponibile: true
   },
   {
+    id: "prosecco-doc-treviso-extra-dry-sopralerighe",
+    categoria: "bollicine",
+    nome: "Prosecco DOC Treviso Extra Dry",
+    cantina: "Sopralerighe",
+    regione: "Veneto",
+    vitigni: "Glera",
+    annata: "s.a.",
+    prezzo: 22.0,
+    prezzoCalice: null,
+    descrizione: "Prosecco Extra Dry fresco e morbido, perlage vivace, profumi di fiori bianchi e mela Golden.",
+    immagine: "img/vini/prosecco-sopralerighe.webp",
+    badge: [],
+    disponibile: true
+  },
+  {
     id: "santa-lucia-metodo-classico-extra-brut",
     categoria: "bollicine",
     nome: "Santa Lucia Metodo Classico Extra Brut",
@@ -634,7 +649,7 @@ const VINI = [
     annata: "2023",
     prezzo: 24.0,
     prezzoCalice: null,
-    descrizione: "Bianco friulano dalla spiccata acidità e freschezza agrumata, perfetto per l'aperitivo.",
+    descrizione: "Bianco friulano dalla spiccata acidità e freschezza agrumata, con profumi di fiori bianchi e mela verde.",
     immagine: "img/vini-calice/ribolla.webp",
     badge: [],
     disponibile: true

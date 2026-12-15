@@ -163,6 +163,18 @@ fieldset legend.form-label { font-size: .9rem; float: none; }
 .toast.toast-errore { border-color: #f2a7a0; }
 .toast-body { padding: .7rem 1.1rem; }
 
+/* Report visite */
+.visite-numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.visite-numero {
+  display: flex; flex-direction: column; gap: .2rem; padding: .8rem .7rem;
+  background: var(--nero-soft); border: 1px solid var(--bordo); border-radius: 12px; text-align: center;
+}
+.visite-valore { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; color: var(--oro-chiaro); }
+.visite-etichetta { font-size: .78rem; color: var(--testo-muto); line-height: 1.25; }
+.visite-tabella { --bs-table-bg: transparent; --bs-table-color: var(--testo); --bs-table-border-color: var(--bordo); font-size: .92rem; }
+.visite-tabella th { color: var(--testo-muto); font-weight: 400; font-size: .8rem; }
+.visite-tabella td:first-child { text-transform: capitalize; }
+
 /* Scheda completa nel modale */
 .scheda-completa {
   border: 1px solid var(--bordo); border-radius: 12px; padding: .9rem .9rem 1rem;

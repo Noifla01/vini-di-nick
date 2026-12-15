@@ -47,6 +47,14 @@ body {
 }
 @media (min-width: 768px) { body { padding-bottom: 0; } }
 
+/* Sfondo: bagliore vinaccia sfocato lungo tutto il bordo in basso, fisso dietro i contenuti */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(75% 48% at 50% 106%, rgba(96, 22, 38, .36), transparent 78%),
+    var(--nero);
+}
+
 a { color: var(--oro-chiaro); }
 a:hover { color: #fff; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; border-radius: 6px; }

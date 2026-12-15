@@ -9,6 +9,7 @@
    7. Pagina categoria: lista, ricerca, ordinamento, non disponibili
    8. Finestra di dettaglio del vino (scheda completa)
    9. Avvio
+   10. Statistiche anonime (visite e tempo sul sito, senza cookie)
    I vini si gestiscono dal pannello admin.html (database Supabase).
    La configurazione di Supabase è in js/supabase-config.js.
    ===================================================================== */
@@ -142,8 +143,8 @@ async function viniDaBackup() {
       };
     });
   };
-  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=12');
-  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=10');
+  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=15');
+  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=13');
   return converti();
 }
 
@@ -493,3 +494,49 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCalici(vini);
   }
 });
+
+/* ---------- 10. Statistiche anonime ----------
+   Conta le visite e il tempo passato sul sito per il report del pannello.
+   Nessun cookie, nessun dato personale: un codice casuale in sessionStorage
+   che sparisce chiudendo la scheda. Il tempo conta solo con la pagina in
+   primo piano. Non conta i robot né chi è entrato nel pannello admin su
+   questo dispositivo. */
+(() => {
+  try {
+    const cfg = window.SUPABASE_CONFIG || {};
+    if (!cfg.url || !cfg.anonKey) return;
+    if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+    if (Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k))) return;
+
+    let id = sessionStorage.getItem('vdn-visita');
+    if (!id) { id = crypto.randomUUID(); sessionStorage.setItem('vdn-visita', id); }
+
+    const base = `${cfg.url.replace(/\/+$/, '')}/rest/v1/rpc/`;
+    const headers = { apikey: cfg.anonKey, 'Content-Type': 'application/json' };
+    if (cfg.anonKey.startsWith('eyJ')) headers.Authorization = `Bearer ${cfg.anonKey}`;
+    const chiama = (funzione, corpo) => fetch(base + funzione, {
+      method: 'POST', headers, body: JSON.stringify(corpo), keepalive: true, cache: 'no-store',
+    }).catch(() => {});
+
+    const pagina = (location.pathname.split('/').pop().replace(/\.html$/, '') || 'home').slice(0, 40);
+    chiama('registra_visita', { p_sessione: id, p_pagina: pagina });
+
+    // secondi già passati nelle pagine precedenti di questa visita
+    let secondi = Number(sessionStorage.getItem('vdn-secondi')) || 0;
+    let inizio = document.visibilityState === 'visible' ? Date.now() : null;
+    let inviati = -1;
+    const totale = () => secondi + (inizio ? Math.round((Date.now() - inizio) / 1000) : 0);
+    const invia = () => {
+      const t = totale();
+      sessionStorage.setItem('vdn-secondi', String(t));
+      if (t !== inviati) { inviati = t; chiama('aggiorna_durata', { p_sessione: id, p_secondi: t }); }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { invia(); secondi = totale(); inizio = null; }
+      else inizio = Date.now();
+    });
+    addEventListener('pagehide', invia);
+    setInterval(() => { if (document.visibilityState === 'visible') invia(); }, 30000);
+  } catch { /* le statistiche non devono mai bloccare la carta */ }
+})();

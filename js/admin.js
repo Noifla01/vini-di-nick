@@ -194,6 +194,57 @@ function erroreCalici(err) {
 
 $('btn-calici').addEventListener('click', () => { erroreCalici(null); disegnaCalici(); modaleCalici.show(); });
 
+/* ---------- Report visite (conteggio anonimo, vedi js/main.js sezione 10) ---------- */
+const modaleVisite = new bootstrap.Modal($('modale-visite'));
+let giorniVisite = 30;
+
+const durata = s => {
+  s = Math.round(s);
+  if (s < 60) return `${s} s`;
+  const m = Math.floor(s / 60), r = s % 60;
+  return r ? `${m} min ${r} s` : `${m} min`;
+};
+const numero = n => Number(n).toLocaleString('it-IT');
+const dataBreve = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+
+async function caricaVisite() {
+  $('errore-visite').hidden = true;
+  $('visite-giorni').innerHTML = '<tr><td colspan="3" class="testo-muto">Caricamento…</td></tr>';
+  const { data, error } = await supabase.rpc('report_visite', { p_giorni: giorniVisite });
+  if (error) {
+    $('visite-giorni').innerHTML = '';
+    for (const id of ['visite-totale', 'visite-tempo', 'visite-pagine']) $(id).textContent = '–';
+    $('visite-oggi').textContent = '';
+    $('errore-visite').textContent = `Report non disponibile: ${messaggioErrore(error)}`;
+    $('errore-visite').hidden = false;
+    return;
+  }
+  const giorni = data || [];
+  const somma = k => giorni.reduce((t, g) => t + Number(g[k] || 0), 0);
+  const visite = somma('visite'), conTempo = somma('visite_con_tempo');
+  $('visite-totale').textContent = numero(visite);
+  $('visite-tempo').textContent = conTempo ? durata(somma('secondi_totali') / conTempo) : '–';
+  $('visite-pagine').textContent = visite ? (somma('pagine_totali') / visite).toLocaleString('it-IT', { maximumFractionDigits: 1 }) : '–';
+
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+  const diOggi = giorni.find(g => g.giorno === oggi);
+  $('visite-oggi').textContent = `Oggi: ${numero(diOggi ? diOggi.visite : 0)} ${diOggi && diOggi.visite === 1 ? 'visita' : 'visite'}`;
+
+  $('visite-giorni').innerHTML = giorni.length
+    ? [...giorni].reverse().map(g => `<tr><td>${esc(dataBreve(g.giorno))}</td><td class="text-end">${numero(g.visite)}</td>`
+        + `<td class="text-end">${g.visite_con_tempo ? durata(g.secondi_totali / g.visite_con_tempo) : '–'}</td></tr>`).join('')
+    : '<tr><td colspan="3" class="testo-muto">Nessuna visita in questo periodo.</td></tr>';
+}
+
+$('btn-visite').addEventListener('click', () => { modaleVisite.show(); caricaVisite(); });
+$('visite-periodo').addEventListener('click', e => {
+  const b = e.target.closest('button[data-giorni]');
+  if (!b) return;
+  giorniVisite = Number(b.dataset.giorni);
+  for (const c of $('visite-periodo').children) c.classList.toggle('attiva', c === b);
+  caricaVisite();
+});
+
 $('lista-calici').addEventListener('click', async e => {
   const btn = e.target.closest('button[data-azione]');
   if (!btn) return;

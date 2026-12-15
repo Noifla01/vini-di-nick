@@ -31,7 +31,7 @@ const SCHEDE = {
     gradazione: "13,5% vol",
     affinamento: "Prevalentemente in acciaio, con una parte in legno",
     temperatura: "16–18 °C",
-    scheda: "Prugneto è il Sangiovese simbolo di Poderi dal Nespoli, cantina della famiglia Ravaioli a Civitella di Romagna, nella valle del Bidente. Prende il nome dal primo vigneto acquistato dalla famiglia negli anni Sessanta: una vigna su suoli argillosi, esposta a est, a circa 180 metri di altitudine.\n\nÈ un Sangiovese Superiore morbido e fruttato: colore rubino intenso, profumi di prugna, ciliegia e viola, sorso rotondo con tannini levigati e una bella freschezza che invoglia al bicchiere successivo. Un rosso versatile, da tutto pasto.",
+    scheda: "Prugneto è il Sangiovese simbolo di Poderi dal Nespoli, cantina della famiglia Ravaioli a Civitella di Romagna, nella valle del Bidente. Prende il nome dal primo vigneto acquistato dalla famiglia negli anni Sessanta: una vigna su suoli argillosi, esposta a est, a circa 180 metri di altitudine.\n\nÈ un Sangiovese Superiore morbido e fruttato: colore rubino intenso, profumi di prugna, ciliegia e viola, sorso rotondo con tannini levigati e una bella freschezza che invoglia al bicchiere successivo. Un rosso equilibrato e di facile beva.",
   },
 
   "centurione-sangiovese-superiore-doc": {
@@ -39,7 +39,7 @@ const SCHEDE = {
     gradazione: "13,5% vol",
     affinamento: "",
     temperatura: "16–18 °C",
-    scheda: "Il Centurione della cantina Ferrucci nasce dalle colline di Castel Bolognese, nella fascia pedecollinare romagnola dove il Sangiovese trova suoli argillosi e buone escursioni di temperatura.\n\nRubino intenso, al naso porta ciliegia matura, amarena e una leggera speziatura. In bocca è pieno ed equilibrato, con una buona acidità e un finale lungo e piacevolmente tannico: il classico Sangiovese di Romagna da accompagnare alla cucina di casa.",
+    scheda: "Il Centurione della cantina Ferrucci nasce dalle colline di Castel Bolognese, nella fascia pedecollinare romagnola dove il Sangiovese trova suoli argillosi e buone escursioni di temperatura.\n\nRubino intenso, al naso porta ciliegia matura, amarena e una leggera speziatura. In bocca è pieno ed equilibrato, con una buona acidità e un finale lungo e piacevolmente tannico: il classico Sangiovese di Romagna.",
   },
 
   "sassignolo-sangiovese-riserva": {
@@ -55,7 +55,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "16–18 °C",
-    scheda: "Il Rondò è il Sangiovese Superiore della cantina De Stefanelli, prodotto con uve da agricoltura biologica in Romagna.\n\nÈ un Sangiovese giovane e diretto: colore rubino brillante, profumo fresco di amarena e ciliegia con un accenno floreale di viola, sorso armonico e scorrevole con tannini morbidi. Perfetto da tutto pasto.",
+    scheda: "Il Rondò è il Sangiovese Superiore della cantina De Stefanelli, prodotto con uve da agricoltura biologica in Romagna.\n\nÈ un Sangiovese giovane e diretto: colore rubino brillante, profumo fresco di amarena e ciliegia con un accenno floreale di viola, sorso armonico e scorrevole con tannini morbidi.",
   },
 
   "domus-caia-sangiovese-riserva-doc": {
@@ -63,7 +63,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "Circa 12 mesi in tonneaux da 500 litri, poi circa 18 mesi in bottiglia",
     temperatura: "18–20 °C",
-    scheda: "Domus Caia è la Riserva di punta della cantina Ferrucci: 100% Sangiovese dalle colline di Serra di Castel Bolognese. Una parte delle uve viene lasciata appassire in cassetta prima della pigiatura, come si fa per i grandi rossi da uve appassite: ne nasce un vino più concentrato e profondo.\n\nMatura circa un anno in tonneaux da 500 litri e poi riposa a lungo in bottiglia prima di uscire. Nel bicchiere è rubino scuro con riflessi granati; i profumi ricordano la confettura di ciliegie, la prugna secca, il cacao e le spezie dolci. Al palato è caldo, avvolgente e di grande struttura, con tannini maturi e un finale lunghissimo. Da provare con carni rosse, cacciagione e formaggi stagionati.",
+    scheda: "Domus Caia è la Riserva di punta della cantina Ferrucci: 100% Sangiovese dalle colline di Serra di Castel Bolognese. Una parte delle uve viene lasciata appassire in cassetta prima della pigiatura, come si fa per i grandi rossi da uve appassite: ne nasce un vino più concentrato e profondo.\n\nMatura circa un anno in tonneaux da 500 litri e poi riposa a lungo in bottiglia prima di uscire. Nel bicchiere è rubino scuro con riflessi granati; i profumi ricordano la confettura di ciliegie, la prugna secca, il cacao e le spezie dolci. Al palato è caldo, avvolgente e di grande struttura, con tannini maturi e un finale lunghissimo.",
   },
 
   "red-blues-cabernet-franc-riserva-igt": {
@@ -79,7 +79,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "Circa il 70% delle uve appassisce per 60 giorni; 24 mesi in tonneaux di rovere francese, poi affinamento in bottiglia",
     temperatura: "18 °C",
-    scheda: "Il Bursôn è il rosso simbolo della Bassa Romagna: nasce dall’uva Longanesi, un vitigno autoctono riscoperto nelle campagne di Bagnacavallo e tutelato dal Consorzio Il Bagnacavallo. La cantina Randi, tra Fusignano e Alfonsine, è tra i produttori storici di questo vino.\n\nLa Selezione (Etichetta Nera) è la versione più importante: gran parte delle uve viene appassita per circa due mesi e il vino matura due anni in tonneaux di rovere francese. Il risultato è un rosso potente e speziato, di colore molto scuro, con profumi di frutta nera matura, prugna secca, cacao e tabacco; il tannino è deciso, il finale lungo e caldo. Ottimo con carni alla brace, selvaggina e formaggi stagionati.",
+    scheda: "Il Bursôn è il rosso simbolo della Bassa Romagna: nasce dall’uva Longanesi, un vitigno autoctono riscoperto nelle campagne di Bagnacavallo e tutelato dal Consorzio Il Bagnacavallo. La cantina Randi, tra Fusignano e Alfonsine, è tra i produttori storici di questo vino.\n\nLa Selezione (Etichetta Nera) è la versione più importante: gran parte delle uve viene appassita per circa due mesi e il vino matura due anni in tonneaux di rovere francese. Il risultato è un rosso potente e speziato, di colore molto scuro, con profumi di frutta nera matura, prugna secca, cacao e tabacco; il tannino è deciso, il finale lungo e caldo.",
   },
 
   "nero-di-lambrusco-emilia-igt": {
@@ -87,7 +87,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "12–14 °C",
-    scheda: "Cantine Ceci, fondata nel 1938 a Torrile, nel Parmense, è una delle famiglie storiche del Lambrusco ed è famosa per le sue etichette dal design originale.\n\nIl Nero di Lambrusco è un rosso frizzante dal colore quasi impenetrabile e dalla spuma violacea. Al naso frutti di bosco scuri, mora e violetta; al palato è morbido, avvolgente e fruttato, con una bollicina vivace che pulisce la bocca. Il compagno naturale di salumi, primi al ragù e piatti della tradizione emiliana.",
+    scheda: "Cantine Ceci, fondata nel 1938 a Torrile, nel Parmense, è una delle famiglie storiche del Lambrusco ed è famosa per le sue etichette dal design originale.\n\nIl Nero di Lambrusco è un rosso frizzante dal colore quasi impenetrabile e dalla spuma violacea. Al naso frutti di bosco scuri, mora e violetta; al palato è morbido, avvolgente e fruttato, con una bollicina vivace che pulisce la bocca.",
   },
 
   "dolfo-merlot-riserva": {
@@ -111,7 +111,7 @@ const SCHEDE = {
     gradazione: "14% vol",
     affinamento: "Passaggio in barrique",
     temperatura: "18–20 °C",
-    scheda: "Ronchedone è il rosso di Ca’ dei Frati, la storica cantina della famiglia Dal Cero a Sirmione, sul Lago di Garda, più conosciuta per i suoi Lugana. Nasce dalle colline moreniche di Desenzano, nella parte meridionale del lago.\n\nÈ un uvaggio di Marzemino, Sangiovese e Cabernet Sauvignon che matura in barrique. Al naso confettura di frutti rossi, marasca, mirtillo e note balsamiche; in bocca è morbido, di medio corpo, con un finale fruttato e speziato. Si abbina a primi saporiti, carni rosse e formaggi stagionati.",
+    scheda: "Ronchedone è il rosso di Ca’ dei Frati, la storica cantina della famiglia Dal Cero a Sirmione, sul Lago di Garda, più conosciuta per i suoi Lugana. Nasce dalle colline moreniche di Desenzano, nella parte meridionale del lago.\n\nÈ un uvaggio di Marzemino, Sangiovese e Cabernet Sauvignon che matura in barrique. Al naso confettura di frutti rossi, marasca, mirtillo e note balsamiche; in bocca è morbido, di medio corpo, con un finale fruttato e speziato.",
   },
 
   "valpolicella-ripasso-classico-superiore": {
@@ -127,7 +127,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "16–18 °C",
-    scheda: "Tenuta di Lilliano si trova a Castellina in Chianti, nel cuore del Chianti Classico, ed è di proprietà della stessa famiglia da generazioni: una villa ottocentesca, la cantina d’invecchiamento scavata sotto di essa e vigneti tra le colline senesi.\n\nIl suo Chianti Classico è a base di Sangiovese, con una piccola parte di altri vitigni. È il Chianti come dovrebbe essere: rubino brillante, profumi di ciliegia, viola e un tocco di sottobosco; al palato fresco, sapido, con tannino vivace e un finale pulito. Versatile a tavola, dai primi al ragù alle carni alla griglia.",
+    scheda: "Tenuta di Lilliano si trova a Castellina in Chianti, nel cuore del Chianti Classico, ed è di proprietà della stessa famiglia da generazioni: una villa ottocentesca, la cantina d’invecchiamento scavata sotto di essa e vigneti tra le colline senesi.\n\nIl suo Chianti Classico è a base di Sangiovese, con una piccola parte di altri vitigni. È il Chianti come dovrebbe essere: rubino brillante, profumi di ciliegia, viola e un tocco di sottobosco; al palato fresco, sapido, con tannino vivace e un finale pulito.",
   },
 
   "brunello-di-montalcino": {
@@ -135,7 +135,7 @@ const SCHEDE = {
     gradazione: "14,5% vol",
     affinamento: "Almeno 30 mesi in botti di rovere, poi affinamento in bottiglia",
     temperatura: "16–18 °C",
-    scheda: "Pinino è una piccola cantina di Montalcino. Il Brunello è prodotto con solo Sangiovese Grosso, come vuole il disciplinare.\n\nLe uve fermentano in acciaio con una lunga macerazione sulle bucce (circa tre settimane); il vino matura poi almeno trenta mesi in botti di rovere e riposa ancora in bottiglia prima di essere messo in vendita. Il colore è granato, i profumi sono complessi: ciliegia matura, viola appassita, cuoio, tabacco e spezie. In bocca è austero e potente, con tannini fitti ma finissimi e un finale lunghissimo. Un vino da carni rosse, selvaggina e grandi occasioni.",
+    scheda: "Pinino è una piccola cantina di Montalcino. Il Brunello è prodotto con solo Sangiovese Grosso, come vuole il disciplinare.\n\nLe uve fermentano in acciaio con una lunga macerazione sulle bucce (circa tre settimane); il vino matura poi almeno trenta mesi in botti di rovere e riposa ancora in bottiglia prima di essere messo in vendita. Il colore è granato, i profumi sono complessi: ciliegia matura, viola appassita, cuoio, tabacco e spezie. In bocca è austero e potente, con tannini fitti ma finissimi e un finale lunghissimo.",
   },
 
   "10-vendemmie-tenuta-ulisse": {
@@ -143,7 +143,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "in barrique di rovere francese",
     temperatura: "18–20 °C",
-    scheda: "Tenuta Ulisse è una cantina abruzzese di Crecchio, in provincia di Chieti, con i vigneti sulle colline argillose e calcaree ai piedi del Gran Sasso. 10 Vendemmie è il suo vino più particolare: un Montepulciano nato dall’assemblaggio di dieci annate diverse, pensato per unire la freschezza delle vendemmie più giovani alla profondità di quelle più mature.\n\nNel calice è rosso rubino intenso e profondo. Al naso si apre su prugna matura e confettura di ciliegia, con note di tabacco e spezie dolci; in bocca è pieno e morbido, con tannini fini e un finale di cacao, caffè e vaniglia. Si abbina a carni rosse alla griglia, brasati, selvaggina e formaggi stagionati; va servito in calici ampi.",
+    scheda: "Tenuta Ulisse è una cantina abruzzese di Crecchio, in provincia di Chieti, con i vigneti sulle colline argillose e calcaree ai piedi del Gran Sasso. 10 Vendemmie è il suo vino più particolare: un Montepulciano nato dall’assemblaggio di dieci annate diverse, pensato per unire la freschezza delle vendemmie più giovani alla profondità di quelle più mature.\n\nNel calice è rosso rubino intenso e profondo. Al naso si apre su prugna matura e confettura di ciliegia, con note di tabacco e spezie dolci; in bocca è pieno e morbido, con tannini fini e un finale di cacao, caffè e vaniglia. Va servito in calici ampi.",
   },
 
   "incanto-montepulciano-d-abruzzo": {
@@ -151,7 +151,7 @@ const SCHEDE = {
     gradazione: "14% vol",
     affinamento: "In vasche d’acciaio, poi in bottiglia",
     temperatura: "16–18 °C",
-    scheda: "Marramiero è una cantina di Rosciano, sulle colline del Pescarese, nella zona delle Terre dei Vestini. Incanto è il loro Montepulciano d’Abruzzo d’ingresso, 100% Montepulciano.\n\nAffinato solo in acciaio per esaltare il frutto, ha un colore rubino intenso con riflessi violacei. Al naso prugna, frutti di bosco e liquirizia; in bocca è caldo e polposo, con tannini presenti e una buona persistenza. Ottimo con arrosti, primi al ragù e formaggi.",
+    scheda: "Marramiero è una cantina di Rosciano, sulle colline del Pescarese, nella zona delle Terre dei Vestini. Incanto è il loro Montepulciano d’Abruzzo d’ingresso, 100% Montepulciano.\n\nAffinato solo in acciaio per esaltare il frutto, ha un colore rubino intenso con riflessi violacei. Al naso prugna, frutti di bosco e liquirizia; in bocca è caldo e polposo, con tannini presenti e una buona persistenza.",
   },
 
   "inferi-montepulciano-d-abruzzo-riserva": {
@@ -159,7 +159,7 @@ const SCHEDE = {
     gradazione: "14% vol",
     affinamento: "Lungo affinamento in barrique e botti di rovere, poi in bottiglia",
     temperatura: "18 °C",
-    scheda: "Inferi è il vino più celebre di Marramiero e uno dei Montepulciano d’Abruzzo più premiati: 100% Montepulciano dalle colline di Rosciano, sottozona Terre dei Vestini.\n\nMatura a lungo in legno, tra barrique e botti di rovere, e poi in bottiglia. Il colore è rubino impenetrabile; il naso è ricco e complesso, con frutti neri maturi, prugna, vaniglia, tabacco e cacao. In bocca è pieno, morbido e vellutato, con tannini maturi e un finale lungo e caldo. Si abbina a carni rosse, brasati, arrosticini e formaggi stagionati.",
+    scheda: "Inferi è il vino più celebre di Marramiero e uno dei Montepulciano d’Abruzzo più premiati: 100% Montepulciano dalle colline di Rosciano, sottozona Terre dei Vestini.\n\nMatura a lungo in legno, tra barrique e botti di rovere, e poi in bottiglia. Il colore è rubino impenetrabile; il naso è ricco e complesso, con frutti neri maturi, prugna, vaniglia, tabacco e cacao. In bocca è pieno, morbido e vellutato, con tannini maturi e un finale lungo e caldo.",
   },
 
   "magnum-inferi-riserva-1-5-lt": {
@@ -183,7 +183,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "Uve appassite; lungo affinamento in barrique, poi in acciaio e in bottiglia",
     temperatura: "18 °C",
-    scheda: "Pietro dal Cero è l’Amarone della famiglia Dal Cero (Ca’ dei Frati), dedicato al fondatore della cantina: un ritorno alle origini veronesi della famiglia. Nasce da Corvina, Corvinone, Rondinella e Croatina.\n\nCome ogni Amarone, le uve vengono lasciate appassire per alcuni mesi prima della pigiatura: si concentrano zuccheri, colore e profumi. Il vino matura poi a lungo in barrique e riposa in bottiglia prima di uscire. È un rosso di straordinaria potenza ed eleganza: amarena, ciliegia sotto spirito, cioccolato fondente, spezie e tabacco, con un sorso caldo, avvolgente e lunghissimo. Da meditazione, o con brasati, selvaggina e formaggi molto stagionati.",
+    scheda: "Pietro dal Cero è l’Amarone della famiglia Dal Cero (Ca’ dei Frati), dedicato al fondatore della cantina: un ritorno alle origini veronesi della famiglia. Nasce da Corvina, Corvinone, Rondinella e Croatina.\n\nCome ogni Amarone, le uve vengono lasciate appassire per alcuni mesi prima della pigiatura: si concentrano zuccheri, colore e profumi. Il vino matura poi a lungo in barrique e riposa in bottiglia prima di uscire. È un rosso di straordinaria potenza ed eleganza: amarena, ciliegia sotto spirito, cioccolato fondente, spezie e tabacco, con un sorso caldo, avvolgente e lunghissimo. Un vino da meditazione.",
   },
 
   "turriga-igt": {
@@ -191,7 +191,7 @@ const SCHEDE = {
     gradazione: "14,5% vol",
     affinamento: "18–24 mesi in barrique nuove di rovere francese, poi lungo affinamento in bottiglia",
     temperatura: "18 °C",
-    scheda: "Turriga è il vino-simbolo di Argiolas e uno dei grandi rossi italiani. Nasce dalla tenuta omonima a Selegas, nell’entroterra del Sud Sardegna, ed è un blend di Cannonau (in gran parte) con piccole quote di Carignano, Bovale Sardo e Malvasia Nera, raccolti a mano.\n\nLe uve macerano a lungo sulle bucce; il vino matura poi in barrique nuove di rovere francese e riposa ancora in bottiglia. Il risultato è un rosso concentrato e mediterraneo: frutti neri maturi, mirto, macchia mediterranea, spezie, cuoio e cacao; in bocca è pieno, potente e vellutato, con un finale lunghissimo. Un vino da grandi carni, selvaggina e formaggi stagionati.",
+    scheda: "Turriga è il vino-simbolo di Argiolas e uno dei grandi rossi italiani. Nasce dalla tenuta omonima a Selegas, nell’entroterra del Sud Sardegna, ed è un blend di Cannonau (in gran parte) con piccole quote di Carignano, Bovale Sardo e Malvasia Nera, raccolti a mano.\n\nLe uve macerano a lungo sulle bucce; il vino matura poi in barrique nuove di rovere francese e riposa ancora in bottiglia. Il risultato è un rosso concentrato e mediterraneo: frutti neri maturi, mirto, macchia mediterranea, spezie, cuoio e cacao; in bocca è pieno, potente e vellutato, con un finale lunghissimo.",
   },
 
   "burson-etichetta-blu": {
@@ -199,7 +199,7 @@ const SCHEDE = {
     gradazione: "12,5% vol",
     affinamento: "",
     temperatura: "16 °C",
-    scheda: "Il Bursôn Etichetta Blu è la versione giovane e fruttata del rosso autoctono della Bassa Romagna, prodotto con uva Longanesi dalla cantina Randi di Fusignano, a due passi da Alfonsine. È una delle selezioni “I Vini di Nick”.\n\nA differenza dell’Etichetta Nera non nasce da uve appassite: punta tutto sulla freschezza. Colore rubino violaceo, profumi di frutti rossi e di bosco, sorso morbido e conviviale con un tannino leggero. Il rosso perfetto per accompagnare la cucina romagnola di tutti i giorni.",
+    scheda: "Il Bursôn Etichetta Blu è la versione giovane e fruttata del rosso autoctono della Bassa Romagna, prodotto con uva Longanesi dalla cantina Randi di Fusignano, a due passi da Alfonsine. È una delle selezioni “I Vini di Nick”.\n\nA differenza dell’Etichetta Nera non nasce da uve appassite: punta tutto sulla freschezza. Colore rubino violaceo, profumi di frutti rossi e di bosco, sorso morbido e conviviale con un tannino leggero.",
   },
 
   /* --------------------------- BOLLICINE --------------------------- */
@@ -209,13 +209,13 @@ const SCHEDE = {
     gradazione: "11,5% vol",
     affinamento: "Spumantizzazione in autoclave (metodo Martinotti-Charmat)",
     temperatura: "6–8 °C",
-    scheda: "Follador è una delle famiglie storiche del Prosecco: il loro nome è legato alla produzione di bollicine nella zona già dalla fine del Settecento. Valbon è il loro Prosecco DOC Treviso, 100% Glera.\n\nLa seconda fermentazione avviene in autoclave, per conservare i profumi freschi dell’uva. Nel bicchiere è giallo paglierino con perlage fine; al naso mela verde, pera e fiori di campo; in bocca è secco, fresco e leggero. Perfetto come aperitivo, con antipasti e piatti di pesce.",
+    scheda: "Follador è una delle famiglie storiche del Prosecco: il loro nome è legato alla produzione di bollicine nella zona già dalla fine del Settecento. Valbon è il loro Prosecco DOC Treviso, 100% Glera.\n\nLa seconda fermentazione avviene in autoclave, per conservare i profumi freschi dell’uva. Nel bicchiere è giallo paglierino con perlage fine; al naso mela verde, pera e fiori di campo; in bocca è secco, fresco e leggero.",
   },
 
   "itinera-prima-classe-prosecco-doc-brut": {
     denominazione: "Prosecco DOC Brut",
     temperatura: "6–8 °C",
-    scheda: "Prima Classe è la linea di Itinera pensata come un viaggio tra le tradizioni del vino italiano, con etichette di territori diversi. Questo è il suo Prosecco DOC nella versione Brut, da uve Glera.\n\nNel bicchiere è giallo paglierino con bollicine vivaci; al naso mela, pera e fiori bianchi; in bocca è asciutto e fresco, con un sorso leggero che pulisce il palato. È il Prosecco che serviamo al calice: ideale come aperitivo, con stuzzichini, crostini e fritture.",
+    scheda: "Prima Classe è la linea di Itinera pensata come un viaggio tra le tradizioni del vino italiano, con etichette di territori diversi. Questo è il suo Prosecco DOC nella versione Brut, da uve Glera.\n\nNel bicchiere è giallo paglierino con bollicine vivaci; al naso mela, pera e fiori bianchi; in bocca è asciutto e fresco, con un sorso leggero che pulisce il palato. È il Prosecco che serviamo al calice.",
   },
 
   "prosecco-doc-treviso-brut-magnum-1-5lt": {
@@ -226,12 +226,19 @@ const SCHEDE = {
     scheda: "Il Prosecco DOC Treviso Brut di Follador in formato Magnum da 1,5 litri: la bottiglia ideale per un brindisi in compagnia.\n\n100% Glera, spumantizzato in autoclave: fresco e festoso, con profumi di mela verde, pera e fiori bianchi, perlage fine e un sorso secco e scorrevole.",
   },
 
+  "prosecco-doc-treviso-extra-dry-sopralerighe": {
+    denominazione: "Prosecco DOC Treviso Extra Dry",
+    affinamento: "Pressatura soffice, fermentazione a 20–22 °C, presa di spuma in autoclave",
+    temperatura: "6–8 °C",
+    scheda: "Sopralerighe è la linea di Serena Wines 1881, storica casa spumantistica veneta. Questo è il loro Prosecco DOC Treviso, 100% Glera, riconoscibile dalla bottiglia nera con la fascia verde acqua.\n\nLe uve vengono pressate con delicatezza e il mosto fermenta a temperatura controllata, per conservare i profumi freschi. Nel bicchiere è giallo paglierino brillante con riflessi verdognoli e perlage vivace; al naso fiori bianchi e mela Golden; in bocca è fresco, elegante e morbido, con la leggera vena dolce tipica dell’Extra Dry.",
+  },
+
   "santa-lucia-metodo-classico-extra-brut": {
     denominazione: "Spumante Metodo Classico Blanc de Noirs Extra Brut",
     gradazione: "",
     affinamento: "Rifermentazione in bottiglia e affinamento sui lieviti",
     temperatura: "8–10 °C",
-    scheda: "Una bollicina romagnola firmata Tenuta Santa Lucia, la cantina biologica di Mercato Saraceno, nell’alta valle del Savio. È un Blanc de Noirs: un vino bianco ottenuto da uve a bacca nera, il Pinot Nero, pressate con delicatezza perché la buccia non colori il mosto.\n\nÈ un Metodo Classico: la seconda fermentazione avviene in bottiglia e il vino riposa a lungo sui propri lieviti, che gli donano profumi di crosta di pane e lievito. Il dosaggio Extra Brut lo rende molto secco, teso e minerale. Ottimo dall’aperitivo fino a crudi, fritti e piatti di pesce.",
+    scheda: "Una bollicina romagnola firmata Tenuta Santa Lucia, la cantina biologica di Mercato Saraceno, nell’alta valle del Savio. È un Blanc de Noirs: un vino bianco ottenuto da uve a bacca nera, il Pinot Nero, pressate con delicatezza perché la buccia non colori il mosto.\n\nÈ un Metodo Classico: la seconda fermentazione avviene in bottiglia e il vino riposa a lungo sui propri lieviti, che gli donano profumi di crosta di pane e lievito. Il dosaggio Extra Brut lo rende molto secco, teso e minerale.",
   },
 
   "marramiero-metodo-classico-brut": {
@@ -239,7 +246,7 @@ const SCHEDE = {
     gradazione: "12,5% vol",
     affinamento: "rifermentazione in bottiglia e sosta sui lieviti",
     temperatura: "6–8 °C",
-    scheda: "Il Metodo Classico Brut di Marramiero, la cantina abruzzese di Rosciano famosa per i suoi Montepulciano. Nasce da Chardonnay e Pinot Nero ed è rifermentato in bottiglia, come i grandi spumanti italiani e francesi.\n\nHa un perlage fine e profumi di frutta bianca, fiori e crosta di pane, dati dalla sosta sui lieviti. In bocca è fresca, equilibrata e persistente: ideale come aperitivo o con antipasti e piatti di pesce.",
+    scheda: "Il Metodo Classico Brut di Marramiero, la cantina abruzzese di Rosciano famosa per i suoi Montepulciano. Nasce da Chardonnay e Pinot Nero ed è rifermentato in bottiglia, come i grandi spumanti italiani e francesi.\n\nHa un perlage fine e profumi di frutta bianca, fiori e crosta di pane, dati dalla sosta sui lieviti. In bocca è fresca, equilibrata e persistente.",
   },
 
   "franciacorta-pas-dos-riserva-docg": {
@@ -255,7 +262,7 @@ const SCHEDE = {
     gradazione: "12,5% vol",
     affinamento: "Metodo Classico millesimato, lunga sosta sui lieviti, nessun dosaggio",
     temperatura: "8–10 °C",
-    scheda: "Il Dosage Zéro della Vintage Collection è il Franciacorta millesimato di Ca’ del Bosco: nasce dalle uve di una sola annata, Chardonnay in prevalenza con Pinot Nero e Pinot Bianco.\n\nDopo una lunga sosta sui lieviti non riceve alcuno zucchero (“dosaggio zero”): è l’espressione più pura e diretta del territorio franciacortino. Al naso agrumi, frutta bianca, fiori e note di lievito; in bocca è teso, sapido, cremoso, con un bel contrasto tra corpo e acidità e un finale lungo. Splendido con crudi di mare e piatti di pesce.",
+    scheda: "Il Dosage Zéro della Vintage Collection è il Franciacorta millesimato di Ca’ del Bosco: nasce dalle uve di una sola annata, Chardonnay in prevalenza con Pinot Nero e Pinot Bianco.\n\nDopo una lunga sosta sui lieviti non riceve alcuno zucchero (“dosaggio zero”): è l’espressione più pura e diretta del territorio franciacortino. Al naso agrumi, frutta bianca, fiori e note di lievito; in bocca è teso, sapido, cremoso, con un bel contrasto tra corpo e acidità e un finale lungo.",
   },
 
   "champagne-brut-carte-d-or": {
@@ -263,7 +270,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "Metodo Classico, con vini di riserva nell’assemblaggio",
     temperatura: "8–10 °C",
-    scheda: "Drappier è una maison di famiglia di Urville, nella Côte des Bar, la zona più meridionale della Champagne, celebre per il Pinot Noir. La Carte d’Or è il loro Champagne classico, con una forte prevalenza di Pinot Noir completata da Chardonnay e Meunier, e una parte di vini di riserva.\n\nIl Pinot Noir gli dona struttura e una bella vinosità: al naso pesca bianca, mela gialla, frutta secca e spezie dolci, in bocca è pieno, fresco e armonioso, con un dosaggio contenuto. Uno Champagne da tutto pasto.",
+    scheda: "Drappier è una maison di famiglia di Urville, nella Côte des Bar, la zona più meridionale della Champagne, celebre per il Pinot Noir. La Carte d’Or è il loro Champagne classico, con una forte prevalenza di Pinot Noir completata da Chardonnay e Meunier, e una parte di vini di riserva.\n\nIl Pinot Noir gli dona struttura e una bella vinosità: al naso pesca bianca, mela gialla, frutta secca e spezie dolci, in bocca è pieno, fresco e armonioso, con un dosaggio contenuto.",
   },
 
   "annamaria-clementi-riserva": {
@@ -281,7 +288,7 @@ const SCHEDE = {
     gradazione: "13% vol",
     affinamento: "Acciaio, circa 6 mesi sui lieviti fini, poi in bottiglia",
     temperatura: "10–12 °C",
-    scheda: "Il Lugana “I Frati” di Ca’ dei Frati in mezza bottiglia da 0,375 litri, comoda per uno o due commensali. È prodotto a Sirmione, sulla sponda sud del Lago di Garda, con uva Turbiana (Trebbiano di Lugana).\n\nVinificato in acciaio e lasciato sui lieviti fini per alcuni mesi: è fresco, floreale e agrumato, con una bella sapidità che lo rende perfetto con il pesce di lago e di mare.",
+    scheda: "Il Lugana “I Frati” di Ca’ dei Frati in mezza bottiglia da 0,375 litri, comoda per uno o due commensali. È prodotto a Sirmione, sulla sponda sud del Lago di Garda, con uva Turbiana (Trebbiano di Lugana).\n\nVinificato in acciaio e lasciato sui lieviti fini per alcuni mesi: è fresco, floreale e agrumato, con una bella sapidità.",
   },
 
   "albarara-albana-secco": {
@@ -289,7 +296,7 @@ const SCHEDE = {
     gradazione: "14% vol",
     affinamento: "Lieviti indigeni; circa 12 mesi in acciaio sui lieviti, poi circa 12 mesi in bottiglia",
     temperatura: "10–12 °C",
-    scheda: "Albarara è l’Albana secca di Tenuta Santa Lucia, cantina biologica di Mercato Saraceno (FC). Le uve, 100% Albana, sono raccolte a mano e fermentano con i lieviti indigeni.\n\nIl vino resta circa un anno in acciaio sui propri lieviti e poi riposa altrettanto in bottiglia: ne nasce un’Albana profonda e sapida, con profumi di fiori gialli, erbe di campo, frutta gialla matura e miele, sorso secco, pieno e minerale. Un bianco di carattere, ottimo anche con carni bianche e formaggi.",
+    scheda: "Albarara è l’Albana secca di Tenuta Santa Lucia, cantina biologica di Mercato Saraceno (FC). Le uve, 100% Albana, sono raccolte a mano e fermentano con i lieviti indigeni.\n\nIl vino resta circa un anno in acciaio sui propri lieviti e poi riposa altrettanto in bottiglia: ne nasce un’Albana profonda e sapida, con profumi di fiori gialli, erbe di campo, frutta gialla matura e miele, sorso secco, pieno e minerale. Un bianco di carattere.",
   },
 
   "arneis-langhe": {
@@ -297,7 +304,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "In acciaio",
     temperatura: "8–10 °C",
-    scheda: "Damilano è una delle cantine più antiche di Barolo: l’attività della famiglia risale al 1890. Accanto ai grandi rossi produce l’Arneis, il bianco autoctono del Piemonte, recuperato negli ultimi decenni sulle colline del Roero e delle Langhe.\n\nÈ un bianco fresco e profumato, vinificato in acciaio: profumi di pera, mela, scorza di limone, melone bianco e fiori bianchi, con un accenno di erbe aromatiche; in bocca è morbido, fresco e piacevolmente sapido. Ottimo con antipasti, verdure e pesce.",
+    scheda: "Damilano è una delle cantine più antiche di Barolo: l’attività della famiglia risale al 1890. Accanto ai grandi rossi produce l’Arneis, il bianco autoctono del Piemonte, recuperato negli ultimi decenni sulle colline del Roero e delle Langhe.\n\nÈ un bianco fresco e profumato, vinificato in acciaio: profumi di pera, mela, scorza di limone, melone bianco e fiori bianchi, con un accenno di erbe aromatiche; in bocca è morbido, fresco e piacevolmente sapido.",
   },
 
   "lugana-doc-i-frati": {
@@ -305,7 +312,7 @@ const SCHEDE = {
     gradazione: "13% vol",
     affinamento: "Acciaio, circa 6 mesi sui lieviti fini, poi circa 2 mesi in bottiglia",
     temperatura: "10–12 °C",
-    scheda: "“I Frati” è il Lugana più conosciuto di Ca’ dei Frati, la cantina della famiglia Dal Cero a Sirmione, sulla sponda sud del Lago di Garda. È prodotto con uva Turbiana, il vitigno autoctono del Lugana.\n\nDopo una pressatura soffice fermenta in acciaio a temperatura controllata e resta circa sei mesi sui lieviti fini. Il risultato è il Lugana per eccellenza: profumi di fiori bianchi, pesca, mela e mandorla, sorso sapido e minerale, fresco e di buona struttura. Perfetto con pesce di lago, risotti e crostacei.",
+    scheda: "“I Frati” è il Lugana più conosciuto di Ca’ dei Frati, la cantina della famiglia Dal Cero a Sirmione, sulla sponda sud del Lago di Garda. È prodotto con uva Turbiana, il vitigno autoctono del Lugana.\n\nDopo una pressatura soffice fermenta in acciaio a temperatura controllata e resta circa sei mesi sui lieviti fini. Il risultato è il Lugana per eccellenza: profumi di fiori bianchi, pesca, mela e mandorla, sorso sapido e minerale, fresco e di buona struttura.",
   },
 
   "gew-rztraminer-s-dtirol": {
@@ -313,7 +320,7 @@ const SCHEDE = {
     gradazione: "14% vol",
     affinamento: "Fermentazione in acciaio e affinamento sui lieviti",
     temperatura: "10–12 °C",
-    scheda: "Pfitscher è una cantina di famiglia altoatesina. Il suo Gewürztraminer nasce dal vigneto Rutter, a Egna, intorno ai 300 metri di altitudine, nella Bassa Atesina: la zona dove questo vitigno aromatico trova la sua patria.\n\nFermenta in acciaio a temperatura controllata e affina sui propri lieviti. Il Gewürztraminer è riconoscibile al primo sorso: profumi intensi di rosa, litchi, frutto della passione, scorza d’arancia e spezie orientali; in bocca è pieno e morbido, con un finale aromatico lunghissimo. Ottimo con la cucina speziata, crostacei e formaggi erborinati.",
+    scheda: "Pfitscher è una cantina di famiglia altoatesina. Il suo Gewürztraminer nasce dal vigneto Rutter, a Egna, intorno ai 300 metri di altitudine, nella Bassa Atesina: la zona dove questo vitigno aromatico trova la sua patria.\n\nFermenta in acciaio a temperatura controllata e affina sui propri lieviti. Il Gewürztraminer è riconoscibile al primo sorso: profumi intensi di rosa, litchi, frutto della passione, scorza d’arancia e spezie orientali; in bocca è pieno e morbido, con un finale aromatico lunghissimo.",
   },
 
   "pinot-grigio-colli-orientali": {
@@ -321,7 +328,7 @@ const SCHEDE = {
     gradazione: "13% vol",
     affinamento: "In acciaio",
     temperatura: "10–12 °C",
-    scheda: "Il Pinot Grigio di Bastianich nasce dai vigneti dei Colli Orientali del Friuli, nella zona di Cividale, su terreni di marna e arenaria (la “ponca”) mitigati dalle brezze del mare e delle Alpi.\n\nVinificato in acciaio, è un Pinot Grigio di corpo, ben diverso da quelli leggeri e neutri: profumi di mela, pera matura e fiori bianchi, sorso pieno, morbido e minerale. Ideale con antipasti, primi di pesce e carni bianche.",
+    scheda: "Il Pinot Grigio di Bastianich nasce dai vigneti dei Colli Orientali del Friuli, nella zona di Cividale, su terreni di marna e arenaria (la “ponca”) mitigati dalle brezze del mare e delle Alpi.\n\nVinificato in acciaio, è un Pinot Grigio di corpo, ben diverso da quelli leggeri e neutri: profumi di mela, pera matura e fiori bianchi, sorso pieno, morbido e minerale.",
   },
 
   "ribolla-gialla": {
@@ -329,7 +336,7 @@ const SCHEDE = {
     gradazione: "12,5% vol",
     affinamento: "Acciaio, alcuni mesi sui lieviti",
     temperatura: "10–12 °C",
-    scheda: "La Ribolla Gialla è uno dei vitigni autoctoni più antichi del Friuli. Bastianich la coltiva sui Colli Orientali, nella zona di Cividale.\n\nFermenta in acciaio a temperatura controllata e resta qualche mese sui lieviti. È un bianco fresco e vibrante: profumi di fiori bianchi, agrumi e mela verde, sorso teso, con una spiccata acidità e una sottile mineralità. Perfetto per l’aperitivo e con piatti di pesce leggeri.",
+    scheda: "La Ribolla Gialla è uno dei vitigni autoctoni più antichi del Friuli. Bastianich la coltiva sui Colli Orientali, nella zona di Cividale.\n\nFermenta in acciaio a temperatura controllata e resta qualche mese sui lieviti. È un bianco fresco e vibrante: profumi di fiori bianchi, agrumi e mela verde, sorso teso, con una spiccata acidità e una sottile mineralità.",
   },
 
   "rambela-famoso-frizzante": {
@@ -337,7 +344,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "6–8 °C",
-    scheda: "Il Famoso, chiamato in dialetto “Rambela”, è un vitigno bianco aromatico autoctono della Bassa Romagna, salvato dall’estinzione e oggi tutelato dalla Regione Emilia-Romagna. La cantina Randi di Fusignano lo coltiva sui terreni sabbioso-argillosi della pianura ravennate.\n\nQuesta versione frizzante, con bollicine fini, è una delle selezioni “I Vini di Nick”: profumi floreali e fruttati molto spiccati, sorso fresco, leggero e piacevole. Perfetto come aperitivo e con fritti, piadina e salumi.",
+    scheda: "Il Famoso, chiamato in dialetto “Rambela”, è un vitigno bianco aromatico autoctono della Bassa Romagna, salvato dall’estinzione e oggi tutelato dalla Regione Emilia-Romagna. La cantina Randi di Fusignano lo coltiva sui terreni sabbioso-argillosi della pianura ravennate.\n\nQuesta versione frizzante, con bollicine fini, è una delle selezioni “I Vini di Nick”: profumi floreali e fruttati molto spiccati, sorso fresco, leggero e piacevole.",
   },
 
   "scambio-igt-bianco": {
@@ -345,7 +352,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "8–10 °C",
-    scheda: "Scambio è un bianco della cantina Randi, azienda agricola di famiglia tra Fusignano e Alfonsine, nel cuore della Bassa Romagna, con circa 63 ettari di terreni. Nasce da Chardonnay e Sauvignon ed è una delle etichette della cantina di casa.\n\nUn blend fresco e profumato: lo Chardonnay porta morbidezza e note di frutta bianca, il Sauvignon freschezza e profumi verdi e agrumati. Ideale per l’aperitivo e i piatti di pesce.",
+    scheda: "Scambio è un bianco della cantina Randi, azienda agricola di famiglia tra Fusignano e Alfonsine, nel cuore della Bassa Romagna, con circa 63 ettari di terreni. Nasce da Chardonnay e Sauvignon ed è una delle etichette della cantina di casa.\n\nUn blend fresco e profumato: lo Chardonnay porta morbidezza e note di frutta bianca, il Sauvignon freschezza e profumi verdi e agrumati.",
   },
 
   /* ---------------------------- ROSATI ----------------------------- */
@@ -355,7 +362,7 @@ const SCHEDE = {
     gradazione: "",
     affinamento: "",
     temperatura: "8–10 °C",
-    scheda: "Follia è il rosato della cantina Randi di Fusignano, prodotto con l’uva Longanesi, la stessa del Bursôn, il rosso autoctono della Bassa Romagna.\n\nVinificata in rosato, l’uva Longanesi dà un vino fresco e fruttato, con profumi di fragolina di bosco, ciliegia e melograno e un sorso vivace e scorrevole. Perfetto per l’aperitivo, con salumi, pizza e piatti estivi.",
+    scheda: "Follia è il rosato della cantina Randi di Fusignano, prodotto con l’uva Longanesi, la stessa del Bursôn, il rosso autoctono della Bassa Romagna.\n\nVinificata in rosato, l’uva Longanesi dà un vino fresco e fruttato, con profumi di fragolina di bosco, ciliegia e melograno e un sorso vivace e scorrevole.",
   },
 
   "rosa-dei-frati": {
@@ -363,6 +370,6 @@ const SCHEDE = {
     gradazione: "12,5% vol",
     affinamento: "In acciaio",
     temperatura: "10–12 °C",
-    scheda: "Rosa dei Frati è il Chiaretto di Ca’ dei Frati, la cantina della famiglia Dal Cero a Sirmione. Il Chiaretto è il rosato tradizionale delle sponde del Garda: qui nasce da Groppello, Marzemino, Sangiovese e Barbera.\n\nVinificato in acciaio, ha un colore rosa tenue ed elegante. Al naso biancospino, mela verde, ciliegia selvatica e mandorla; in bocca è secco, fresco e di buona struttura. Ottimo con antipasti, pesce di lago e piatti estivi.",
+    scheda: "Rosa dei Frati è il Chiaretto di Ca’ dei Frati, la cantina della famiglia Dal Cero a Sirmione. Il Chiaretto è il rosato tradizionale delle sponde del Garda: qui nasce da Groppello, Marzemino, Sangiovese e Barbera.\n\nVinificato in acciaio, ha un colore rosa tenue ed elegante. Al naso biancospino, mela verde, ciliegia selvatica e mandorla; in bocca è secco, fresco e di buona struttura.",
   },
 };
