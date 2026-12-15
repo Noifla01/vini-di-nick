@@ -282,7 +282,7 @@ const VINI = [
     prezzo: 45.0,
     prezzoCalice: null,
     descrizione: "Montepulciano da dieci annate diverse in una bottiglia: pieno, morbido, note di prugna, ciliegia e cacao.",
-    immagine: "",
+    immagine: "img/vini/10-vendemmie.webp",
     badge: [],
     disponibile: true
   },
