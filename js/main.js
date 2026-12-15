@@ -142,8 +142,8 @@ async function viniDaBackup() {
       };
     });
   };
-  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=11');
-  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=9');
+  if (typeof VINI === 'undefined') await caricaScript('js/vini.js?v=12');
+  if (typeof SCHEDE === 'undefined') await caricaScript('js/schede.js?v=10');
   return converti();
 }
 

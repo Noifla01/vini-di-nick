@@ -3,7 +3,8 @@
    Elabora tutte le foto di img/vini/ e le salva in img/vini-ottimizzate/
    pronte per Supabase Storage:
      • formato uniforme 960×1280 (3:4) WebP: nitide anche sugli schermi dei telefoni
-       (gli originali in img/vini/ sono stati ingranditi 4× con Real-ESRGAN e ridotti a 960×1280)
+       (in img/vini/ quasi tutte le bottiglie sono foto reali dei negozi online, scontornate e messe
+        sullo sfondo di pietra; le altre sono gli originali ingranditi con Real-ESRGAN)
      • luminosità e contrasto leggermente aumentati
      • nitidezza leggera
      • metadati rimossi (EXIF, GPS, profili inutili)

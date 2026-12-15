@@ -235,11 +235,11 @@ const SCHEDE = {
   },
 
   "marramiero-metodo-classico-brut": {
-    denominazione: "Vino Spumante Brut",
+    denominazione: "Vino Spumante Metodo Classico Brut",
     gradazione: "12,5% vol",
-    affinamento: "",
+    affinamento: "rifermentazione in bottiglia e sosta sui lieviti",
     temperatura: "6–8 °C",
-    scheda: "Lo Spumante Brut di Marramiero, la cantina abruzzese di Rosciano famosa per i suoi Montepulciano. Nasce da Chardonnay e Pinot Nero.\n\nHa una spuma soffice e profumi di frutta bianca, fiori e una leggera nota di lievito. In bocca è fresca, equilibrata e persistente: ideale come aperitivo o con antipasti e piatti di pesce.",
+    scheda: "Il Metodo Classico Brut di Marramiero, la cantina abruzzese di Rosciano famosa per i suoi Montepulciano. Nasce da Chardonnay e Pinot Nero ed è rifermentato in bottiglia, come i grandi spumanti italiani e francesi.\n\nHa un perlage fine e profumi di frutta bianca, fiori e crosta di pane, dati dalla sosta sui lieviti. In bocca è fresca, equilibrata e persistente: ideale come aperitivo o con antipasti e piatti di pesce.",
   },
 
   "franciacorta-pas-dos-riserva-docg": {

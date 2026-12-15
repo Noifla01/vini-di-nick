@@ -458,14 +458,14 @@ const VINI = [
   {
     id: "marramiero-metodo-classico-brut",
     categoria: "bollicine",
-    nome: "Marramiero Spumante Brut",
+    nome: "Marramiero Metodo Classico Brut",
     cantina: "Marramiero",
     regione: "Abruzzo",
     vitigni: "Chardonnay, Pinot Nero",
     annata: "2019",
     prezzo: 28.0,
     prezzoCalice: null,
-    descrizione: "Spumante Brut abruzzese da Chardonnay e Pinot Nero, spuma soffice e gusto fresco e persistente.",
+    descrizione: "Metodo Classico abruzzese da Chardonnay e Pinot Nero, rifermentato in bottiglia: perlage fine, gusto fresco e persistente.",
     immagine: "img/vini/marramiero-brut.webp",
     badge: [],
     disponibile: true
