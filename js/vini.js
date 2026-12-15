@@ -34,7 +34,7 @@ const CALICI = [
   { id: "locale",   nome: "Calice locale",      prezzo: 4, ordine: 10 },
   { id: "prosecco", nome: "Calice di Prosecco", prezzo: 5, ordine: 20 },
   { id: "standard", nome: "Calice standard",    prezzo: 6, ordine: 30 },
-  { id: "premium",  nome: "Calice premium",     prezzo: 8, ordine: 40 },
+  { id: "premium",  nome: "Calice premium",     prezzo: 8, ordine: 40 }
 ];
 
 const VINI = [
@@ -272,6 +272,21 @@ const VINI = [
     disponibile: true
   },
   {
+    id: "10-vendemmie-tenuta-ulisse",
+    categoria: "rosso",
+    nome: "10 Vendemmie",
+    cantina: "Tenuta Ulisse",
+    regione: "Abruzzo",
+    vitigni: "Montepulciano",
+    annata: "s.a.",
+    prezzo: 45.0,
+    prezzoCalice: null,
+    descrizione: "Montepulciano da dieci annate diverse in una bottiglia: pieno, morbido, note di prugna, ciliegia e cacao.",
+    immagine: "",
+    badge: [],
+    disponibile: true
+  },
+  {
     id: "incanto-montepulciano-d-abruzzo",
     categoria: "rosso",
     nome: "Incanto Montepulciano d'Abruzzo",
@@ -456,21 +471,6 @@ const VINI = [
     disponibile: true
   },
   {
-    id: "trento-doc-pas-dos",
-    categoria: "bollicine",
-    nome: "Trento DOC Pas Dosé",
-    cantina: "Letrari",
-    regione: "Trentino-Alto Adige",
-    vitigni: "Chardonnay, Pinot Nero",
-    annata: "2018",
-    prezzo: 50.0,
-    prezzoCalice: null,
-    descrizione: "Trentodoc a dosaggio zero, lungo affinamento sui lieviti, rigoroso, fresco e verticale.",
-    immagine: "img/vini/letrari.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
     id: "franciacorta-pas-dos-riserva-docg",
     categoria: "bollicine",
     nome: "Franciacorta Pas Dosé Riserva DOCG",
@@ -482,21 +482,6 @@ const VINI = [
     prezzoCalice: null,
     descrizione: "Franciacorta Riserva senza zuccheri aggiunti, perlage finissimo e sapore complesso.",
     immagine: "img/vini/franciacorta-cantorie.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
-    id: "franciacorta-cuv-e-prestige-docg",
-    categoria: "bollicine",
-    nome: "Franciacorta Cuvée Prestige DOCG",
-    cantina: "Ca' del Bosco",
-    regione: "Lombardia",
-    vitigni: "Chardonnay, Pinot Bianco, Pinot Nero",
-    annata: "s.a.",
-    prezzo: 50.0,
-    prezzoCalice: null,
-    descrizione: "L'iconico Franciacorta simbolo di eleganza, equilibrio e freschezza fruttata.",
-    immagine: "img/vini/franciacorta-cuvee-ca-bosco.webp",
     badge: [],
     disponibile: true
   },
@@ -531,21 +516,6 @@ const VINI = [
     disponibile: true
   },
   {
-    id: "champagne-brut-majeur",
-    categoria: "bollicine",
-    nome: "Champagne Brut Majeur",
-    cantina: "Ayala",
-    regione: "Champagne (Francia)",
-    vitigni: "Chardonnay, Pinot Noir, Meunier",
-    annata: "s.a.",
-    prezzo: 55.0,
-    prezzoCalice: null,
-    descrizione: "Champagne storico di grande raffinatezza, fresco, minerale e con un perlage elegantissimo.",
-    immagine: "img/vini/ayalaa.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
     id: "annamaria-clementi-riserva",
     categoria: "bollicine",
     nome: "Annamaria Clementi Riserva",
@@ -572,21 +542,6 @@ const VINI = [
     prezzoCalice: null,
     descrizione: "Lugana 'I Frati' in mezza bottiglia (0,375l). Fresco, floreale e agrumato.",
     immagine: "img/vini/lugana.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
-    id: "albana-docg",
-    categoria: "bianco",
-    nome: "Albana DOCG",
-    cantina: "De Stefanelli",
-    regione: "Emilia-Romagna",
-    vitigni: "Albana",
-    annata: "2022",
-    prezzo: 22.0,
-    prezzoCalice: null,
-    descrizione: "Albana secca di Romagna DOCG, corpo strutturato, note di albicocca e finale minerale.",
-    immagine: "img/vini/bluegrass.webp",
     badge: [],
     disponibile: true
   },
@@ -649,36 +604,6 @@ const VINI = [
     prezzoCalice: null,
     descrizione: "Aromatico altoatesino intenso, note di lychee, rosa canina e spezie orientali.",
     immagine: "img/vini/traminer-pfistcher.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
-    id: "gew-rztraminer-s-dtirol-2",
-    categoria: "bianco",
-    nome: "Gewürztraminer Südtirol",
-    cantina: "Kossler",
-    regione: "Trentino-Alto Adige",
-    vitigni: "Gewürztraminer",
-    annata: "2023",
-    prezzo: 24.0,
-    prezzoCalice: null,
-    descrizione: "Gewürztraminer altoatesino aromatico, profumi di rosa, litchi e spezie dolci.",
-    immagine: "img/vini/traminer-kossler.webp",
-    badge: [],
-    disponibile: true
-  },
-  {
-    id: "soave-classico",
-    categoria: "bianco",
-    nome: "Soave Classico",
-    cantina: "Ca' Rugate",
-    regione: "Veneto",
-    vitigni: "Garganega, Trebbiano di Soave",
-    annata: "2022",
-    prezzo: 24.0,
-    prezzoCalice: null,
-    descrizione: "Soave veneto tradizionale, note di camomilla, mandorla bianca e grande bevibilità.",
-    immagine: "img/vini/soave.webp",
     badge: [],
     disponibile: true
   },

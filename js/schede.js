@@ -138,6 +138,14 @@ const SCHEDE = {
     scheda: "Pinino è una piccola cantina di Montalcino. Il Brunello è prodotto con solo Sangiovese Grosso, come vuole il disciplinare.\n\nLe uve fermentano in acciaio con una lunga macerazione sulle bucce (circa tre settimane); il vino matura poi almeno trenta mesi in botti di rovere e riposa ancora in bottiglia prima di essere messo in vendita. Il colore è granato, i profumi sono complessi: ciliegia matura, viola appassita, cuoio, tabacco e spezie. In bocca è austero e potente, con tannini fitti ma finissimi e un finale lunghissimo. Un vino da carni rosse, selvaggina e grandi occasioni.",
   },
 
+  "10-vendemmie-tenuta-ulisse": {
+    denominazione: "Vino Rosso – Limited Edition",
+    gradazione: "",
+    affinamento: "in barrique di rovere francese",
+    temperatura: "18–20 °C",
+    scheda: "Tenuta Ulisse è una cantina abruzzese di Crecchio, in provincia di Chieti, con i vigneti sulle colline argillose e calcaree ai piedi del Gran Sasso. 10 Vendemmie è il suo vino più particolare: un Montepulciano nato dall’assemblaggio di dieci annate diverse, pensato per unire la freschezza delle vendemmie più giovani alla profondità di quelle più mature.\n\nNel calice è rosso rubino intenso e profondo. Al naso si apre su prugna matura e confettura di ciliegia, con note di tabacco e spezie dolci; in bocca è pieno e morbido, con tannini fini e un finale di cacao, caffè e vaniglia. Si abbina a carni rosse alla griglia, brasati, selvaggina e formaggi stagionati; va servito in calici ampi.",
+  },
+
   "incanto-montepulciano-d-abruzzo": {
     denominazione: "Montepulciano d’Abruzzo DOC",
     gradazione: "14% vol",
@@ -234,28 +242,12 @@ const SCHEDE = {
     scheda: "Lo Spumante Brut di Marramiero, la cantina abruzzese di Rosciano famosa per i suoi Montepulciano. Nasce da Chardonnay e Pinot Nero.\n\nHa una spuma soffice e profumi di frutta bianca, fiori e una leggera nota di lievito. In bocca è fresca, equilibrata e persistente: ideale come aperitivo o con antipasti e piatti di pesce.",
   },
 
-  "trento-doc-pas-dos": {
-    denominazione: "Trento DOC Dosaggio Zero Riserva",
-    gradazione: "12,5% vol",
-    affinamento: "Metodo Classico, lungo affinamento sui lieviti",
-    temperatura: "6–8 °C",
-    scheda: "Letrari è una cantina di famiglia di Rovereto, tra i pionieri del Trentodoc, il metodo classico di montagna del Trentino. Questo Dosaggio Zero Riserva è millesimato e nasce da Chardonnay e Pinot Nero raccolti a mano.\n\nRiposa a lungo sui lieviti e non riceve alcuna aggiunta di zucchero dopo la sboccatura: è un Trentodoc rigoroso, fresco e verticale. Al naso lievito, crosta di pane e frutta secca; in bocca è secco, sapido, con un perlage fine e una lunga scia minerale. Perfetto con crudi di mare, pesce e crostacei.",
-  },
-
   "franciacorta-pas-dos-riserva-docg": {
     denominazione: "Franciacorta DOCG Pas Dosé Riserva",
     gradazione: "",
     affinamento: "Metodo Classico; per la Riserva il disciplinare prevede almeno 60 mesi sui lieviti",
     temperatura: "8–10 °C",
     scheda: "Le Cantorie è una cantina di Gussago, nella parte orientale della Franciacorta, alle porte di Brescia. La Riserva Pas Dosé nasce da Chardonnay e Pinot Nero.\n\n“Pas Dosé” significa che dopo la sboccatura non si aggiunge zucchero: il vino si mostra così com’è. La lunghissima sosta sui lieviti, obbligatoria per la Riserva, gli dona complessità e un perlage finissimo: profumi di pane tostato, nocciola, agrumi canditi e frutta matura, sorso secco, cremoso e profondo.",
-  },
-
-  "franciacorta-cuv-e-prestige-docg": {
-    denominazione: "Franciacorta DOCG Extra Brut",
-    gradazione: "12,5% vol",
-    affinamento: "Metodo Classico, almeno 2 anni sui lieviti",
-    temperatura: "8–10 °C",
-    scheda: "La Cuvée Prestige è il Franciacorta più conosciuto di Ca’ del Bosco, la maison di Erbusco fondata da Maurizio Zanella. Ogni “Edizione” è un assemblaggio di decine di vini base da vigneti diversi, con una prevalenza di Chardonnay e piccole quote di Pinot Nero e Pinot Bianco.\n\nRiposa almeno due anni sui lieviti prima della sboccatura. È il simbolo dello stile Ca’ del Bosco: elegante, equilibrato e fresco, con profumi di frutta bianca, agrumi, fiori e una leggera nota di crosta di pane. Il perlage è fine e cremoso. Perfetto dall’aperitivo a tutto pasto.",
   },
 
   "franciacorta-pas-dos-vintage-docg": {
@@ -274,14 +266,6 @@ const SCHEDE = {
     scheda: "Drappier è una maison di famiglia di Urville, nella Côte des Bar, la zona più meridionale della Champagne, celebre per il Pinot Noir. La Carte d’Or è il loro Champagne classico, con una forte prevalenza di Pinot Noir completata da Chardonnay e Meunier, e una parte di vini di riserva.\n\nIl Pinot Noir gli dona struttura e una bella vinosità: al naso pesca bianca, mela gialla, frutta secca e spezie dolci, in bocca è pieno, fresco e armonioso, con un dosaggio contenuto. Uno Champagne da tutto pasto.",
   },
 
-  "champagne-brut-majeur": {
-    denominazione: "Champagne AOC Brut",
-    gradazione: "12% vol",
-    affinamento: "Metodo Classico, circa 3 anni sui lieviti; dosaggio 6 g/l",
-    temperatura: "10 °C",
-    scheda: "Ayala è una storica maison di Aÿ, fondata nel 1860. Il Brut Majeur è il suo Champagne simbolo: un assemblaggio di circa settanta cru, a prevalenza Chardonnay con Pinot Noir e Meunier, vinificati in piccole vasche d’acciaio separate.\n\nRiposa in media tre anni sui lieviti e ha un dosaggio basso. Lo stile della casa è tutto freschezza e precisione: agrumi, fiori bianchi, frutta a polpa bianca e una leggera nota di brioche; in bocca è fresco, minerale, con un perlage elegantissimo.",
-  },
-
   "annamaria-clementi-riserva": {
     denominazione: "Franciacorta DOCG Riserva Dosage Zéro",
     gradazione: "13% vol",
@@ -298,14 +282,6 @@ const SCHEDE = {
     affinamento: "Acciaio, circa 6 mesi sui lieviti fini, poi in bottiglia",
     temperatura: "10–12 °C",
     scheda: "Il Lugana “I Frati” di Ca’ dei Frati in mezza bottiglia da 0,375 litri, comoda per uno o due commensali. È prodotto a Sirmione, sulla sponda sud del Lago di Garda, con uva Turbiana (Trebbiano di Lugana).\n\nVinificato in acciaio e lasciato sui lieviti fini per alcuni mesi: è fresco, floreale e agrumato, con una bella sapidità che lo rende perfetto con il pesce di lago e di mare.",
-  },
-
-  "albana-docg": {
-    denominazione: "Romagna Albana DOCG Secco",
-    gradazione: "",
-    affinamento: "",
-    temperatura: "10–12 °C",
-    scheda: "L’Albana è il grande bianco della Romagna e fu il primo vino bianco italiano a ottenere la DOCG, nel 1987. Questa versione secca è firmata dalla cantina De Stefanelli.\n\nÈ un bianco di corpo, insolito per struttura: colore giallo dorato, profumi di albicocca, pesca gialla e fiori di campo, sorso pieno con una leggera trama tannica e un finale minerale. Sta bene con primi saporiti, carni bianche e formaggi.",
   },
 
   "albarara-albana-secco": {
@@ -338,22 +314,6 @@ const SCHEDE = {
     affinamento: "Fermentazione in acciaio e affinamento sui lieviti",
     temperatura: "10–12 °C",
     scheda: "Pfitscher è una cantina di famiglia altoatesina. Il suo Gewürztraminer nasce dal vigneto Rutter, a Egna, intorno ai 300 metri di altitudine, nella Bassa Atesina: la zona dove questo vitigno aromatico trova la sua patria.\n\nFermenta in acciaio a temperatura controllata e affina sui propri lieviti. Il Gewürztraminer è riconoscibile al primo sorso: profumi intensi di rosa, litchi, frutto della passione, scorza d’arancia e spezie orientali; in bocca è pieno e morbido, con un finale aromatico lunghissimo. Ottimo con la cucina speziata, crostacei e formaggi erborinati.",
-  },
-
-  "gew-rztraminer-s-dtirol-2": {
-    denominazione: "Alto Adige / Südtirol DOC Gewürztraminer",
-    gradazione: "",
-    affinamento: "",
-    temperatura: "10–12 °C",
-    scheda: "Kössler è un marchio storico dell’Alto Adige, dal 2005 parte della Cantina San Paolo (Kellerei St. Pauls), nella zona dell’Oltradige, vicino a Bolzano, che continua a produrre i vini con l’etichetta Kössler.\n\nIl Gewürztraminer è il bianco aromatico per eccellenza dell’Alto Adige: colore giallo paglierino carico, profumi intensi di rosa, litchi, frutta esotica e spezie dolci. In bocca è morbido e di buon corpo, con un finale aromatico e persistente, rinfrescato dall’acidità tipica dei vini di montagna. Ottimo con la cucina speziata, crostacei e formaggi saporiti.",
-  },
-
-  "soave-classico": {
-    denominazione: "Soave Classico DOC",
-    gradazione: "12,5% vol",
-    affinamento: "In acciaio",
-    temperatura: "8–10 °C",
-    scheda: "Ca’ Rugate è una cantina di famiglia di Montecchia di Crosara, nella zona del Soave Classico, dove le colline vulcaniche di basalto danno ai bianchi una spiccata mineralità. Il vitigno protagonista è la Garganega.\n\nÈ il Soave tradizionale: profumi di camomilla, fiori bianchi, mela e mandorla bianca, sorso fresco, sapido e di grande bevibilità. Ottimo come aperitivo, con antipasti, risotti e pesce.",
   },
 
   "pinot-grigio-colli-orientali": {
